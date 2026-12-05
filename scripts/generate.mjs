@@ -141,7 +141,10 @@ async function gqlWithToken(token, query, variables = {}) {
     headers: { ...makeHeaders(token), 'Content-Type': 'application/json' },
     body: JSON.stringify({ query, variables }),
   });
-  if (json.errors?.length) throw new Error(`GraphQL: ${json.errors.map((e) => e.message).join('; ')}`);
+  if (json.errors?.length) {
+    if (!json.data?.user) throw new Error(`GraphQL: ${json.errors.map((e) => e.message).join('; ')}`);
+    console.warn(`GraphQL partial warning: ${json.errors.map((e) => e.message).join('; ')}`);
+  }
   return json.data;
 }
 
@@ -226,7 +229,7 @@ async function fetchGraphQLData(login, token) {
         { login, cursor },
       )
     ).user.repositories;
-    repos.push(...page.nodes.map((r) => ({ ...r, isPinned: pinnedSet.has(r.name) })));
+    repos.push(...(page.nodes || []).filter(Boolean).map((r) => ({ ...r, isPinned: pinnedSet.has(r.name) })));
     cursor = page.pageInfo.hasNextPage ? page.pageInfo.endCursor : null;
   } while (cursor);
 
@@ -252,16 +255,17 @@ async function fetchGraphQLData(login, token) {
   try {
     const years = (await gqlWithToken(token, `query($login:String!){ user(login:$login){ ${aliases.join('\n')} } }`, { login })).user;
     totalContributions = 0;
-    for (const y of Object.values(years)) {
-      commits += y.totalCommitContributions;
-      totalContributions += y.contributionCalendar.totalContributions;
-      for (const w of y.contributionCalendar.weeks)
-        for (const d of w.contributionDays) dayMap.set(d.date, d.contributionCount);
+    for (const y of Object.values(years || {})) {
+      if (!y) continue;
+      commits += y.totalCommitContributions || 0;
+      totalContributions += y.contributionCalendar?.totalContributions || 0;
+      for (const w of y.contributionCalendar?.weeks || [])
+        for (const d of w?.contributionDays || []) if (d) dayMap.set(d.date, d.contributionCount);
     }
   } catch (err) {
     console.warn('Yearly contributions fallback to last 12 months:', err.message);
-    for (const w of base.contributionsCollection.contributionCalendar.weeks)
-      for (const d of w.contributionDays) dayMap.set(d.date, d.contributionCount);
+    for (const w of base.contributionsCollection?.contributionCalendar?.weeks || [])
+      for (const d of w?.contributionDays || []) if (d) dayMap.set(d.date, d.contributionCount);
   }
   const days = [...dayMap.entries()].sort(([a], [b]) => (a < b ? -1 : 1)).map(([date, count]) => ({ date, count }));
 
@@ -563,10 +567,10 @@ export function computeStreaks(days) {
 
 export function computeLanguages(repos, { exclude = [], skipRepos = [], top = 6 } = {}) {
   const totals = new Map();
-  for (const r of repos) {
-    if (skipRepos.includes(r.name)) continue;
-    for (const e of r.languages.edges) {
-      if (exclude.includes(e.node.name)) continue;
+  for (const r of repos || []) {
+    if (!r || skipRepos.includes(r.name)) continue;
+    for (const e of r.languages?.edges || []) {
+      if (!e?.node || exclude.includes(e.node.name)) continue;
       const cur = totals.get(e.node.name) ?? { name: e.node.name, color: e.node.color || '#8b949e', size: 0 };
       cur.size += e.size;
       totals.set(e.node.name, cur);
@@ -661,26 +665,30 @@ export function renderRecentActivity(d, limit) {
   if (col && lines.length < limit) {
     const items = [];
     for (const c of col.pullRequestContributions?.nodes || []) {
-      const r = c.pullRequest?.repository;
+      const r = c?.pullRequest?.repository;
       if (!r || r.isPrivate) continue;
-      items.push({ date: c.occurredAt, text: `🔀 ${cap(String(c.pullRequest.state || 'opened').toLowerCase())} PR in [${r.nameWithOwner.split('/')[1]}](https://github.com/${r.nameWithOwner})` });
+      const repoName = r.nameWithOwner?.split('/')[1] || r.nameWithOwner;
+      items.push({ date: c.occurredAt || '', text: `🔀 ${cap(String(c.pullRequest.state || 'opened').toLowerCase())} PR in [${repoName}](https://github.com/${r.nameWithOwner})` });
     }
     for (const c of col.issueContributions?.nodes || []) {
-      const r = c.issue?.repository;
+      const r = c?.issue?.repository;
       if (!r || r.isPrivate) continue;
-      items.push({ date: c.occurredAt, text: `🐞 Opened issue in [${r.nameWithOwner.split('/')[1]}](https://github.com/${r.nameWithOwner})` });
+      const repoName = r.nameWithOwner?.split('/')[1] || r.nameWithOwner;
+      items.push({ date: c.occurredAt || '', text: `🐞 Opened issue in [${repoName}](https://github.com/${r.nameWithOwner})` });
     }
     for (const c of col.repositoryContributions?.nodes || []) {
-      const r = c.repository;
-      if (!r || r.isPrivate || r.nameWithOwner.toLowerCase() === `${login}/${login}`.toLowerCase()) continue;
-      items.push({ date: c.occurredAt, text: `📦 Created repository [${r.nameWithOwner.split('/')[1]}](${r.url})` });
+      const r = c?.repository;
+      if (!r || r.isPrivate || r.nameWithOwner?.toLowerCase() === `${login}/${login}`.toLowerCase()) continue;
+      const repoName = r.nameWithOwner?.split('/')[1] || r.nameWithOwner;
+      items.push({ date: c.occurredAt || '', text: `📦 Created repository [${repoName}](${r.url})` });
     }
     for (const c of col.commitContributionsByRepository || []) {
-      const r = c.repository;
-      if (!r || r.isPrivate || r.nameWithOwner.toLowerCase() === `${login}/${login}`.toLowerCase()) continue;
+      const r = c?.repository;
+      if (!r || r.isPrivate || r.nameWithOwner?.toLowerCase() === `${login}/${login}`.toLowerCase()) continue;
       const n = c.contributions?.totalCount || 1;
       const dt = c.contributions?.nodes?.[0]?.occurredAt || '';
-      items.push({ date: dt, text: `⬆️ Contributed ${n} commit${n > 1 ? 's' : ''} to [${r.nameWithOwner.split('/')[1]}](${r.url})` });
+      const repoName = r.nameWithOwner?.split('/')[1] || r.nameWithOwner;
+      items.push({ date: dt, text: `⬆️ Contributed ${n} commit${n > 1 ? 's' : ''} to [${repoName}](${r.url})` });
     }
     items.sort((a, b) => (a.date < b.date ? 1 : -1));
     for (const it of items) pushLine(it.text, it.date);
@@ -689,7 +697,7 @@ export function renderRecentActivity(d, limit) {
   // 3. Final fallback from recent public repository pushes so activity is never blank
   if (lines.length < Math.min(4, limit)) {
     for (const r of d.repos || []) {
-      if (r.isArchived || r.name.toLowerCase() === login.toLowerCase()) continue;
+      if (!r || r.isArchived || r.name?.toLowerCase() === login.toLowerCase()) continue;
       pushLine(`🛠️ Updated [${r.name}](${r.url})${r.primaryLanguage ? ` (${r.primaryLanguage.name})` : ''}`, r.pushedAt);
       if (lines.length >= Math.min(5, limit)) break;
     }
@@ -707,7 +715,7 @@ export function replaceBlock(src, name, content) {
 /* ───────────────────────────── MAIN ───────────────────────────── */
 
 export function buildOutputs(d, readme) {
-  const visible = d.repos.filter((r) => !CONFIG.excludeRepos.includes(r.name));
+  const visible = (d.repos || []).filter((r) => r && !CONFIG.excludeRepos.includes(r.name));
   const stars = visible.reduce((s, r) => s + r.stargazerCount, 0);
   const langStats = computeLanguages(d.repos, {
     exclude: CONFIG.excludeLanguages,
