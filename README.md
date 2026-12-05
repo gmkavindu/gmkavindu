@@ -81,8 +81,8 @@
 - ⬆️ Contributed 8 commits to [group_08_road-damage-detection](https://github.com/ICT2403-Project-Group-08/group_08_road-damage-detection) <sub>· 2026-05-10</sub>
 - ⬆️ Contributed 6 commits to [fintrack](https://github.com/gmkavindu/fintrack) <sub>· 2026-03-22</sub>
 - 📦 Created repository [fintrack](https://github.com/gmkavindu/fintrack) <sub>· 2026-03-13</sub>
-- 🔀 Merged PR in [helabooking-frontend](https://github.com/HelaBooking/helabooking-frontend) <sub>· 2025-12-16</sub>
-- 📦 Created repository [helabooking-frontend](https://github.com/gmkavindu/helabooking-frontend) <sub>· 2025-12-11</sub>
+- 🛠️ Updated [fintrack](https://github.com/gmkavindu/fintrack) (PHP) <sub>· 2026-03-22</sub>
+- 🛠️ Updated [PennyWise-Test](https://github.com/gmkavindu/PennyWise-Test) (JavaScript) <sub>· 2024-09-01</sub>
 <!--RECENT_ACTIVITY:END-->
 
 <br />
