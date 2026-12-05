@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="204" viewBox="0 0 820 204" role="img">
+<style>
+text{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;fill:#e6edf3}
+.mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Consolas,Menlo,monospace}
+.ttl{font-size:16px;font-weight:700}
+.lbl{font-size:12px;fill:#8b98b5}
+.cap{font-size:11px;font-weight:600;letter-spacing:1.4px;fill:#8b98b5}
+.tb{transform-box:fill-box;transform-origin:center}
+@keyframes pop{from{opacity:0;transform:scale(.72)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes drift1{0%,100%{transform:translate(0,0)}50%{transform:translate(46px,20px)}}
+@keyframes drift2{0%,100%{transform:translate(0,0)}50%{transform:translate(-40px,-16px)}}
+@keyframes twinkle{0%,100%{opacity:.14}50%{opacity:1}}
+@keyframes pulse{0%,100%{opacity:.45;transform:scale(.95)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes draw{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+@keyframes growX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes blink{50%{opacity:0}}
+@keyframes sweep{0%{transform:translateX(-160px)}50%,100%{transform:translateX(980px)}}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .6s cubic-bezier(.2,.9,.3,1.3) both}
+.rise{animation:rise .7s ease both}
+.bob{animation:bob 3.4s ease-in-out infinite}
+.d1{animation:drift1 14s ease-in-out infinite}
+.d2{animation:drift2 17s ease-in-out infinite}
+.live{transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-in-out infinite}
+.gx{transform-box:fill-box;transform-origin:left center;animation:growX 1s cubic-bezier(.22,1,.36,1) both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@keyframes flick{0%,100%{transform:scale(1) rotate(-1deg)}25%{transform:scale(1.07,.95) rotate(2deg)}50%{transform:scale(.96,1.06) rotate(-1deg)}75%{transform:scale(1.04,.97) rotate(-2deg)}}
+@keyframes ember{0%{transform:translateY(0);opacity:0}25%{opacity:.95}100%{transform:translateY(-24px);opacity:0}}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.3s ease-in-out infinite}
+.ember1{animation:ember 2s ease-out infinite}
+.ember2{animation:ember 2.4s ease-out .9s infinite}</style>
+<defs>
+<linearGradient id="skbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#090e1d"/><stop offset="1" stop-color="#141b3c"/></linearGradient>
+<linearGradient id="skbd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00d9ff"/><stop offset=".5" stop-color="#7c3aed"/><stop offset="1" stop-color="#ff4d9d"/><animateTransform attributeName="gradientTransform" type="rotate" from="0 .5 .5" to="360 .5 .5" dur="8s" repeatCount="indefinite"/></linearGradient>
+<clipPath id="skcl"><rect x="1" y="1" width="818" height="202" rx="16"/></clipPath>
+<filter id="skbl" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="30"/></filter>
+</defs>
+<rect x="1" y="1" width="818" height="202" rx="16" fill="url(#skbg)"/>
+
+<g clip-path="url(#skcl)"><circle class="d1" cx="114.8" cy="36.72" r="106.08" fill="#00d9ff" opacity=".16" filter="url(#skbl)"/><circle class="d2" cx="738" cy="179.52" r="114.24" fill="#ff4d9d" opacity=".14" filter="url(#skbl)"/></g>
+<defs>
+<linearGradient id="fl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ef4444"/><stop offset=".55" stop-color="#f97316"/><stop offset="1" stop-color="#fde047"/></linearGradient>
+<linearGradient id="sp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00d9ff"/><stop offset="1" stop-color="#ff4d9d"/></linearGradient>
+<linearGradient id="sa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00d9ff" stop-opacity=".28"/><stop offset="1" stop-color="#00d9ff" stop-opacity="0"/></linearGradient>
+<linearGradient id="vl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#a78bfa" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="bn" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00d9ff"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+<filter id="sg" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect x="273" y="26" width="1.5" height="152" fill="url(#vl)"/><rect x="546" y="26" width="1.5" height="152" fill="url(#vl)"/>
+
+<g class="rise" text-anchor="middle">
+  <text class="cap" x="136" y="40">TOTAL CONTRIBUTIONS</text>
+  <text x="136" y="92" font-size="42" font-weight="800" filter="url(#sg)" style="fill:url(#bn)">0</text>
+  <path d="M38 152 L41.3 152 L44.6 152 L48 152 L51.3 152 L54.6 152 L57.9 152 L61.3 152 L64.6 152 L67.9 152 L71.2 152 L74.5 152 L77.9 152 L81.2 152 L84.5 152 L87.8 152 L91.2 152 L94.5 152 L97.8 152 L101.1 152 L104.4 152 L107.8 152 L111.1 152 L114.4 152 L117.7 152 L121.1 152 L124.4 152 L127.7 152 L131 152 L134.3 152 L137.7 152 L141 152 L144.3 152 L147.6 152 L150.9 152 L154.3 152 L157.6 152 L160.9 152 L164.2 152 L167.6 152 L170.9 152 L174.2 152 L177.5 152 L180.8 152 L184.2 152 L187.5 152 L190.8 152 L194.1 152 L197.5 152 L200.8 152 L204.1 152 L207.4 152 L210.7 152 L214.1 152 L217.4 152 L220.7 152 L224 152 L227.4 152 L230.7 152 L234 152 L234 154 L38 154 Z" fill="url(#sa)"/><path d="M38 152 L41.3 152 L44.6 152 L48 152 L51.3 152 L54.6 152 L57.9 152 L61.3 152 L64.6 152 L67.9 152 L71.2 152 L74.5 152 L77.9 152 L81.2 152 L84.5 152 L87.8 152 L91.2 152 L94.5 152 L97.8 152 L101.1 152 L104.4 152 L107.8 152 L111.1 152 L114.4 152 L117.7 152 L121.1 152 L124.4 152 L127.7 152 L131 152 L134.3 152 L137.7 152 L141 152 L144.3 152 L147.6 152 L150.9 152 L154.3 152 L157.6 152 L160.9 152 L164.2 152 L167.6 152 L170.9 152 L174.2 152 L177.5 152 L180.8 152 L184.2 152 L187.5 152 L190.8 152 L194.1 152 L197.5 152 L200.8 152 L204.1 152 L207.4 152 L210.7 152 L214.1 152 L217.4 152 L220.7 152 L224 152 L227.4 152 L230.7 152 L234 152" pathLength="1" fill="none" stroke="url(#sp)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1" style="--len:1;animation:draw 2s ease .3s both"/><circle class="live" cx="38" cy="152" r="3.5" fill="#ff4d9d"/>
+  <text class="lbl" x="136" y="182">Jun 22, 2023 – Present</text>
+</g>
+
+<g class="rise" style="animation-delay:.12s" text-anchor="middle">
+  <circle cx="410" cy="94" r="44" fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="7"/>
+  <circle cx="410" cy="94" r="44" fill="none" stroke="#475569" stroke-width="7" stroke-linecap="round" stroke-dasharray="0.01 276.46" transform="rotate(-90 410 94)" style="--len:0.01;animation:draw 1.4s ease .3s both" filter="url(#sg)"/>
+  <g><circle cx="410" cy="94" r="55" fill="none" stroke="#fb923c" stroke-opacity="0.15" stroke-width="1.3" stroke-dasharray="2 8" stroke-linecap="round"/><animateTransform attributeName="transform" type="rotate" from="0 410 94" to="360 410 94" dur="20s" repeatCount="indefinite"/></g>
+  <g transform="translate(396 58) scale(1.17)"><path class="flame" d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" fill="#475569"/></g>
+  
+  <text x="410" y="114" font-size="30" font-weight="800" style="fill:#fff">0</text>
+  <text class="cap" x="410" y="166">CURRENT STREAK</text>
+  <text class="lbl" x="410" y="184">No active streak</text>
+</g>
+
+<g class="rise" style="animation-delay:.24s" text-anchor="middle">
+  <text class="cap" x="684" y="40">LONGEST STREAK</text>
+  <text x="684" y="92" font-size="42" font-weight="800" filter="url(#sg)" style="fill:url(#bn)">0<tspan font-size="16" dx="6" style="fill:#8b98b5">days</tspan></text>
+  <text x="684" y="128" font-size="13" style="fill:#c9d4ff">Best day: <tspan font-weight="700" style="fill:#ff7ad9">0</tspan> contributions</text>
+  <text class="lbl" x="684" y="148">—</text>
+  <text class="lbl" x="684" y="182">No active streak</text>
+</g>
+<rect x="1" y="1" width="818" height="202" rx="16" fill="none" stroke="url(#skbd)" stroke-width="1.6"/>
+</svg>

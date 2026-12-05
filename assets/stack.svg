@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="590" viewBox="0 0 820 590" role="img">
+<style>
+text{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;fill:#e6edf3}
+.mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Consolas,Menlo,monospace}
+.ttl{font-size:16px;font-weight:700}
+.lbl{font-size:12px;fill:#8b98b5}
+.cap{font-size:11px;font-weight:600;letter-spacing:1.4px;fill:#8b98b5}
+.tb{transform-box:fill-box;transform-origin:center}
+@keyframes pop{from{opacity:0;transform:scale(.72)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes drift1{0%,100%{transform:translate(0,0)}50%{transform:translate(46px,20px)}}
+@keyframes drift2{0%,100%{transform:translate(0,0)}50%{transform:translate(-40px,-16px)}}
+@keyframes twinkle{0%,100%{opacity:.14}50%{opacity:1}}
+@keyframes pulse{0%,100%{opacity:.45;transform:scale(.95)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes draw{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+@keyframes growX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes blink{50%{opacity:0}}
+@keyframes sweep{0%{transform:translateX(-160px)}50%,100%{transform:translateX(980px)}}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .6s cubic-bezier(.2,.9,.3,1.3) both}
+.rise{animation:rise .7s ease both}
+.bob{animation:bob 3.4s ease-in-out infinite}
+.d1{animation:drift1 14s ease-in-out infinite}
+.d2{animation:drift2 17s ease-in-out infinite}
+.live{transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-in-out infinite}
+.gx{transform-box:fill-box;transform-origin:left center;animation:growX 1s cubic-bezier(.22,1,.36,1) both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs>
+<linearGradient id="kbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#090e1d"/><stop offset="1" stop-color="#141b3c"/></linearGradient>
+<linearGradient id="kbd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00d9ff"/><stop offset=".5" stop-color="#7c3aed"/><stop offset="1" stop-color="#ff4d9d"/><animateTransform attributeName="gradientTransform" type="rotate" from="0 .5 .5" to="360 .5 .5" dur="8s" repeatCount="indefinite"/></linearGradient>
+<clipPath id="kcl"><rect x="1" y="1" width="818" height="588" rx="16"/></clipPath>
+<filter id="kbl" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="30"/></filter>
+</defs>
+<rect x="1" y="1" width="818" height="588" rx="16" fill="url(#kbg)"/>
+
+<g clip-path="url(#kcl)"><circle class="d1" cx="114.8" cy="106.2" r="306.8" fill="#00d9ff" opacity=".16" filter="url(#kbl)"/><circle class="d2" cx="738" cy="519.2" r="330.4" fill="#ff4d9d" opacity=".14" filter="url(#kbl)"/></g>
+<g class="rise" style="animation-delay:0s">
+<rect x="22" y="22" width="381" height="162" rx="13" fill="#00d9ff" fill-opacity=".05" stroke="#00d9ff" stroke-opacity=".28"/>
+<rect x="38" y="37" width="4" height="14" rx="2" fill="#00d9ff"/>
+<text class="cap" x="50" y="48" style="fill:#00d9ff">LANGUAGES</text>
+<rect x="359" y="35" width="28" height="18" rx="9" fill="#00d9ff" fill-opacity=".16"/>
+<text class="mono" x="373" y="47.5" text-anchor="middle" font-size="10.5" font-weight="700" style="fill:#00d9ff">7</text>
+<g class="pop" style="animation-delay:0s"><g class="bob" style="animation-delay:0s"><rect x="38" y="66" width="81" height="28" rx="14" fill="#00d9ff" fill-opacity=".12" stroke="#00d9ff" stroke-opacity=".55"/><circle cx="52" cy="80" r="3.2" fill="#00d9ff"/><text x="62" y="84.5" font-size="12.5" font-weight="500">Python</text></g></g>
+<g class="pop" style="animation-delay:0.03s"><g class="bob" style="animation-delay:-0.96s"><rect x="127" y="66" width="111" height="28" rx="14" fill="#00d9ff" fill-opacity=".12" stroke="#00d9ff" stroke-opacity=".55"/><circle cx="141" cy="80" r="3.2" fill="#00d9ff"/><text x="151" y="84.5" font-size="12.5" font-weight="500">JavaScript</text></g></g>
+<g class="pop" style="animation-delay:0.06s"><g class="bob" style="animation-delay:-1.92s"><rect x="246" y="66" width="111" height="28" rx="14" fill="#00d9ff" fill-opacity=".12" stroke="#00d9ff" stroke-opacity=".55"/><circle cx="260" cy="80" r="3.2" fill="#00d9ff"/><text x="270" y="84.5" font-size="12.5" font-weight="500">TypeScript</text></g></g>
+<g class="pop" style="animation-delay:0.09s"><g class="bob" style="animation-delay:-2.88s"><rect x="38" y="102" width="66" height="28" rx="14" fill="#00d9ff" fill-opacity=".12" stroke="#00d9ff" stroke-opacity=".55"/><circle cx="52" cy="116" r="3.2" fill="#00d9ff"/><text x="62" y="120.5" font-size="12.5" font-weight="500">Java</text></g></g>
+<g class="pop" style="animation-delay:0.12s"><g class="bob" style="animation-delay:-0.32s"><rect x="112" y="102" width="59" height="28" rx="14" fill="#00d9ff" fill-opacity=".12" stroke="#00d9ff" stroke-opacity=".55"/><circle cx="126" cy="116" r="3.2" fill="#00d9ff"/><text x="136" y="120.5" font-size="12.5" font-weight="500">C++</text></g></g>
+<g class="pop" style="animation-delay:0.15s"><g class="bob" style="animation-delay:-1.28s"><rect x="179" y="102" width="44" height="28" rx="14" fill="#00d9ff" fill-opacity=".12" stroke="#00d9ff" stroke-opacity=".55"/><circle cx="193" cy="116" r="3.2" fill="#00d9ff"/><text x="203" y="120.5" font-size="12.5" font-weight="500">C</text></g></g>
+<g class="pop" style="animation-delay:0.18s"><g class="bob" style="animation-delay:-2.24s"><rect x="231" y="102" width="59" height="28" rx="14" fill="#00d9ff" fill-opacity=".12" stroke="#00d9ff" stroke-opacity=".55"/><circle cx="245" cy="116" r="3.2" fill="#00d9ff"/><text x="255" y="120.5" font-size="12.5" font-weight="500">PHP</text></g></g>
+</g>
+<g class="rise" style="animation-delay:0.08s">
+<rect x="417" y="22" width="381" height="162" rx="13" fill="#a78bfa" fill-opacity=".05" stroke="#a78bfa" stroke-opacity=".28"/>
+<rect x="433" y="37" width="4" height="14" rx="2" fill="#a78bfa"/>
+<text class="cap" x="445" y="48" style="fill:#a78bfa">FRONTEND</text>
+<rect x="754" y="35" width="28" height="18" rx="9" fill="#a78bfa" fill-opacity=".16"/>
+<text class="mono" x="768" y="47.5" text-anchor="middle" font-size="10.5" font-weight="700" style="fill:#a78bfa">8</text>
+<g class="pop" style="animation-delay:0.08s"><g class="bob" style="animation-delay:-2.24s"><rect x="433" y="66" width="74" height="28" rx="14" fill="#a78bfa" fill-opacity=".12" stroke="#a78bfa" stroke-opacity=".55"/><circle cx="447" cy="80" r="3.2" fill="#a78bfa"/><text x="457" y="84.5" font-size="12.5" font-weight="500">React</text></g></g>
+<g class="pop" style="animation-delay:0.11s"><g class="bob" style="animation-delay:-3.2s"><rect x="515" y="66" width="89" height="28" rx="14" fill="#a78bfa" fill-opacity=".12" stroke="#a78bfa" stroke-opacity=".55"/><circle cx="529" cy="80" r="3.2" fill="#a78bfa"/><text x="539" y="84.5" font-size="12.5" font-weight="500">Angular</text></g></g>
+<g class="pop" style="animation-delay:0.14s"><g class="bob" style="animation-delay:-0.64s"><rect x="612" y="66" width="81" height="28" rx="14" fill="#a78bfa" fill-opacity=".12" stroke="#a78bfa" stroke-opacity=".55"/><circle cx="626" cy="80" r="3.2" fill="#a78bfa"/><text x="636" y="84.5" font-size="12.5" font-weight="500">Vue.js</text></g></g>
+<g class="pop" style="animation-delay:0.17s"><g class="bob" style="animation-delay:-1.6s"><rect x="433" y="102" width="126" height="28" rx="14" fill="#a78bfa" fill-opacity=".12" stroke="#a78bfa" stroke-opacity=".55"/><circle cx="447" cy="116" r="3.2" fill="#a78bfa"/><text x="457" y="120.5" font-size="12.5" font-weight="500">React Native</text></g></g>
+<g class="pop" style="animation-delay:0.2s"><g class="bob" style="animation-delay:-2.56s"><rect x="567" y="102" width="126" height="28" rx="14" fill="#a78bfa" fill-opacity=".12" stroke="#a78bfa" stroke-opacity=".55"/><circle cx="581" cy="116" r="3.2" fill="#a78bfa"/><text x="591" y="120.5" font-size="12.5" font-weight="500">Tailwind CSS</text></g></g>
+<g class="pop" style="animation-delay:0.23s"><g class="bob" style="animation-delay:0s"><rect x="433" y="138" width="104" height="28" rx="14" fill="#a78bfa" fill-opacity=".12" stroke="#a78bfa" stroke-opacity=".55"/><circle cx="447" cy="152" r="3.2" fill="#a78bfa"/><text x="457" y="156.5" font-size="12.5" font-weight="500">Bootstrap</text></g></g>
+<g class="pop" style="animation-delay:0.26s"><g class="bob" style="animation-delay:-0.96s"><rect x="545" y="138" width="74" height="28" rx="14" fill="#a78bfa" fill-opacity=".12" stroke="#a78bfa" stroke-opacity=".55"/><circle cx="559" cy="152" r="3.2" fill="#a78bfa"/><text x="569" y="156.5" font-size="12.5" font-weight="500">HTML5</text></g></g>
+<g class="pop" style="animation-delay:0.29s"><g class="bob" style="animation-delay:-1.92s"><rect x="627" y="138" width="66" height="28" rx="14" fill="#a78bfa" fill-opacity=".12" stroke="#a78bfa" stroke-opacity=".55"/><circle cx="641" cy="152" r="3.2" fill="#a78bfa"/><text x="651" y="156.5" font-size="12.5" font-weight="500">CSS3</text></g></g>
+</g>
+<g class="rise" style="animation-delay:0.16s">
+<rect x="22" y="198" width="381" height="126" rx="13" fill="#34d399" fill-opacity=".05" stroke="#34d399" stroke-opacity=".28"/>
+<rect x="38" y="213" width="4" height="14" rx="2" fill="#34d399"/>
+<text class="cap" x="50" y="224" style="fill:#34d399">BACKEND</text>
+<rect x="359" y="211" width="28" height="18" rx="9" fill="#34d399" fill-opacity=".16"/>
+<text class="mono" x="373" y="223.5" text-anchor="middle" font-size="10.5" font-weight="700" style="fill:#34d399">5</text>
+<g class="pop" style="animation-delay:0.16s"><g class="bob" style="animation-delay:-0.96s"><rect x="38" y="242" width="89" height="28" rx="14" fill="#34d399" fill-opacity=".12" stroke="#34d399" stroke-opacity=".55"/><circle cx="52" cy="256" r="3.2" fill="#34d399"/><text x="62" y="260.5" font-size="12.5" font-weight="500">Node.js</text></g></g>
+<g class="pop" style="animation-delay:0.19s"><g class="bob" style="animation-delay:-1.92s"><rect x="135" y="242" width="89" height="28" rx="14" fill="#34d399" fill-opacity=".12" stroke="#34d399" stroke-opacity=".55"/><circle cx="149" cy="256" r="3.2" fill="#34d399"/><text x="159" y="260.5" font-size="12.5" font-weight="500">Express</text></g></g>
+<g class="pop" style="animation-delay:0.22s"><g class="bob" style="animation-delay:-2.88s"><rect x="232" y="242" width="81" height="28" rx="14" fill="#34d399" fill-opacity=".12" stroke="#34d399" stroke-opacity=".55"/><circle cx="246" cy="256" r="3.2" fill="#34d399"/><text x="256" y="260.5" font-size="12.5" font-weight="500">Django</text></g></g>
+<g class="pop" style="animation-delay:0.25s"><g class="bob" style="animation-delay:-0.32s"><rect x="38" y="278" width="81" height="28" rx="14" fill="#34d399" fill-opacity=".12" stroke="#34d399" stroke-opacity=".55"/><circle cx="52" cy="292" r="3.2" fill="#34d399"/><text x="62" y="296.5" font-size="12.5" font-weight="500">Spring</text></g></g>
+<g class="pop" style="animation-delay:0.28s"><g class="bob" style="animation-delay:-1.28s"><rect x="127" y="278" width="66" height="28" rx="14" fill="#34d399" fill-opacity=".12" stroke="#34d399" stroke-opacity=".55"/><circle cx="141" cy="292" r="3.2" fill="#34d399"/><text x="151" y="296.5" font-size="12.5" font-weight="500">.NET</text></g></g>
+</g>
+<g class="rise" style="animation-delay:0.24s">
+<rect x="417" y="198" width="381" height="126" rx="13" fill="#fbbf24" fill-opacity=".05" stroke="#fbbf24" stroke-opacity=".28"/>
+<rect x="433" y="213" width="4" height="14" rx="2" fill="#fbbf24"/>
+<text class="cap" x="445" y="224" style="fill:#fbbf24">DATABASES</text>
+<rect x="754" y="211" width="28" height="18" rx="9" fill="#fbbf24" fill-opacity=".16"/>
+<text class="mono" x="768" y="223.5" text-anchor="middle" font-size="10.5" font-weight="700" style="fill:#fbbf24">6</text>
+<g class="pop" style="animation-delay:0.24s"><g class="bob" style="animation-delay:-3.2s"><rect x="433" y="242" width="89" height="28" rx="14" fill="#fbbf24" fill-opacity=".12" stroke="#fbbf24" stroke-opacity=".55"/><circle cx="447" cy="256" r="3.2" fill="#fbbf24"/><text x="457" y="260.5" font-size="12.5" font-weight="500">MongoDB</text></g></g>
+<g class="pop" style="animation-delay:0.27s"><g class="bob" style="animation-delay:-0.64s"><rect x="530" y="242" width="111" height="28" rx="14" fill="#fbbf24" fill-opacity=".12" stroke="#fbbf24" stroke-opacity=".55"/><circle cx="544" cy="256" r="3.2" fill="#fbbf24"/><text x="554" y="260.5" font-size="12.5" font-weight="500">PostgreSQL</text></g></g>
+<g class="pop" style="animation-delay:0.3s"><g class="bob" style="animation-delay:-1.6s"><rect x="649" y="242" width="74" height="28" rx="14" fill="#fbbf24" fill-opacity=".12" stroke="#fbbf24" stroke-opacity=".55"/><circle cx="663" cy="256" r="3.2" fill="#fbbf24"/><text x="673" y="260.5" font-size="12.5" font-weight="500">MySQL</text></g></g>
+<g class="pop" style="animation-delay:0.33s"><g class="bob" style="animation-delay:-2.56s"><rect x="433" y="278" width="89" height="28" rx="14" fill="#fbbf24" fill-opacity=".12" stroke="#fbbf24" stroke-opacity=".55"/><circle cx="447" cy="292" r="3.2" fill="#fbbf24"/><text x="457" y="296.5" font-size="12.5" font-weight="500">MariaDB</text></g></g>
+<g class="pop" style="animation-delay:0.36s"><g class="bob" style="animation-delay:0s"><rect x="530" y="278" width="81" height="28" rx="14" fill="#fbbf24" fill-opacity=".12" stroke="#fbbf24" stroke-opacity=".55"/><circle cx="544" cy="292" r="3.2" fill="#fbbf24"/><text x="554" y="296.5" font-size="12.5" font-weight="500">SQLite</text></g></g>
+<g class="pop" style="animation-delay:0.39s"><g class="bob" style="animation-delay:-0.96s"><rect x="619" y="278" width="96" height="28" rx="14" fill="#fbbf24" fill-opacity=".12" stroke="#fbbf24" stroke-opacity=".55"/><circle cx="633" cy="292" r="3.2" fill="#fbbf24"/><text x="643" y="296.5" font-size="12.5" font-weight="500">Firebase</text></g></g>
+</g>
+<g class="rise" style="animation-delay:0.32s">
+<rect x="22" y="338" width="381" height="126" rx="13" fill="#fb7185" fill-opacity=".05" stroke="#fb7185" stroke-opacity=".28"/>
+<rect x="38" y="353" width="4" height="14" rx="2" fill="#fb7185"/>
+<text class="cap" x="50" y="364" style="fill:#fb7185">CLOUD &amp; DEVOPS</text>
+<rect x="359" y="351" width="28" height="18" rx="9" fill="#fb7185" fill-opacity=".16"/>
+<text class="mono" x="373" y="363.5" text-anchor="middle" font-size="10.5" font-weight="700" style="fill:#fb7185">6</text>
+<g class="pop" style="animation-delay:0.32s"><g class="bob" style="animation-delay:-1.92s"><rect x="38" y="382" width="59" height="28" rx="14" fill="#fb7185" fill-opacity=".12" stroke="#fb7185" stroke-opacity=".55"/><circle cx="52" cy="396" r="3.2" fill="#fb7185"/><text x="62" y="400.5" font-size="12.5" font-weight="500">AWS</text></g></g>
+<g class="pop" style="animation-delay:0.35s"><g class="bob" style="animation-delay:-2.88s"><rect x="105" y="382" width="74" height="28" rx="14" fill="#fb7185" fill-opacity=".12" stroke="#fb7185" stroke-opacity=".55"/><circle cx="119" cy="396" r="3.2" fill="#fb7185"/><text x="129" y="400.5" font-size="12.5" font-weight="500">Azure</text></g></g>
+<g class="pop" style="animation-delay:0.38s"><g class="bob" style="animation-delay:-0.32s"><rect x="187" y="382" width="59" height="28" rx="14" fill="#fb7185" fill-opacity=".12" stroke="#fb7185" stroke-opacity=".55"/><circle cx="201" cy="396" r="3.2" fill="#fb7185"/><text x="211" y="400.5" font-size="12.5" font-weight="500">GCP</text></g></g>
+<g class="pop" style="animation-delay:0.41s"><g class="bob" style="animation-delay:-1.28s"><rect x="254" y="382" width="81" height="28" rx="14" fill="#fb7185" fill-opacity=".12" stroke="#fb7185" stroke-opacity=".55"/><circle cx="268" cy="396" r="3.2" fill="#fb7185"/><text x="278" y="400.5" font-size="12.5" font-weight="500">Docker</text></g></g>
+<g class="pop" style="animation-delay:0.44s"><g class="bob" style="animation-delay:-2.24s"><rect x="38" y="418" width="74" height="28" rx="14" fill="#fb7185" fill-opacity=".12" stroke="#fb7185" stroke-opacity=".55"/><circle cx="52" cy="432" r="3.2" fill="#fb7185"/><text x="62" y="436.5" font-size="12.5" font-weight="500">Nginx</text></g></g>
+<g class="pop" style="animation-delay:0.47s"><g class="bob" style="animation-delay:-3.2s"><rect x="120" y="418" width="81" height="28" rx="14" fill="#fb7185" fill-opacity=".12" stroke="#fb7185" stroke-opacity=".55"/><circle cx="134" cy="432" r="3.2" fill="#fb7185"/><text x="144" y="436.5" font-size="12.5" font-weight="500">Heroku</text></g></g>
+</g>
+<g class="rise" style="animation-delay:0.4s">
+<rect x="417" y="338" width="381" height="126" rx="13" fill="#38bdf8" fill-opacity=".05" stroke="#38bdf8" stroke-opacity=".28"/>
+<rect x="433" y="353" width="4" height="14" rx="2" fill="#38bdf8"/>
+<text class="cap" x="445" y="364" style="fill:#38bdf8">AI / ML</text>
+<rect x="754" y="351" width="28" height="18" rx="9" fill="#38bdf8" fill-opacity=".16"/>
+<text class="mono" x="768" y="363.5" text-anchor="middle" font-size="10.5" font-weight="700" style="fill:#38bdf8">6</text>
+<g class="pop" style="animation-delay:0.4s"><g class="bob" style="animation-delay:-0.64s"><rect x="433" y="382" width="111" height="28" rx="14" fill="#38bdf8" fill-opacity=".12" stroke="#38bdf8" stroke-opacity=".55"/><circle cx="447" cy="396" r="3.2" fill="#38bdf8"/><text x="457" y="400.5" font-size="12.5" font-weight="500">TensorFlow</text></g></g>
+<g class="pop" style="animation-delay:0.43s"><g class="bob" style="animation-delay:-1.6s"><rect x="552" y="382" width="89" height="28" rx="14" fill="#38bdf8" fill-opacity=".12" stroke="#38bdf8" stroke-opacity=".55"/><circle cx="566" cy="396" r="3.2" fill="#38bdf8"/><text x="576" y="400.5" font-size="12.5" font-weight="500">PyTorch</text></g></g>
+<g class="pop" style="animation-delay:0.46s"><g class="bob" style="animation-delay:-2.56s"><rect x="649" y="382" width="126" height="28" rx="14" fill="#38bdf8" fill-opacity=".12" stroke="#38bdf8" stroke-opacity=".55"/><circle cx="663" cy="396" r="3.2" fill="#38bdf8"/><text x="673" y="400.5" font-size="12.5" font-weight="500">scikit-learn</text></g></g>
+<g class="pop" style="animation-delay:0.49s"><g class="bob" style="animation-delay:0s"><rect x="433" y="418" width="81" height="28" rx="14" fill="#38bdf8" fill-opacity=".12" stroke="#38bdf8" stroke-opacity=".55"/><circle cx="447" cy="432" r="3.2" fill="#38bdf8"/><text x="457" y="436.5" font-size="12.5" font-weight="500">Pandas</text></g></g>
+<g class="pop" style="animation-delay:0.52s"><g class="bob" style="animation-delay:-0.96s"><rect x="522" y="418" width="74" height="28" rx="14" fill="#38bdf8" fill-opacity=".12" stroke="#38bdf8" stroke-opacity=".55"/><circle cx="536" cy="432" r="3.2" fill="#38bdf8"/><text x="546" y="436.5" font-size="12.5" font-weight="500">NumPy</text></g></g>
+<g class="pop" style="animation-delay:0.55s"><g class="bob" style="animation-delay:-1.92s"><rect x="604" y="418" width="81" height="28" rx="14" fill="#38bdf8" fill-opacity=".12" stroke="#38bdf8" stroke-opacity=".55"/><circle cx="618" cy="432" r="3.2" fill="#38bdf8"/><text x="628" y="436.5" font-size="12.5" font-weight="500">OpenCV</text></g></g>
+</g>
+<g class="rise" style="animation-delay:0.48s">
+<rect x="22" y="478" width="776" height="90" rx="13" fill="#f472b6" fill-opacity=".05" stroke="#f472b6" stroke-opacity=".28"/>
+<rect x="38" y="493" width="4" height="14" rx="2" fill="#f472b6"/>
+<text class="cap" x="50" y="504" style="fill:#f472b6">TOOLS</text>
+<rect x="754" y="491" width="28" height="18" rx="9" fill="#f472b6" fill-opacity=".16"/>
+<text class="mono" x="768" y="503.5" text-anchor="middle" font-size="10.5" font-weight="700" style="fill:#f472b6">8</text>
+<g class="pop" style="animation-delay:0.48s"><g class="bob" style="animation-delay:-2.88s"><rect x="38" y="522" width="59" height="28" rx="14" fill="#f472b6" fill-opacity=".12" stroke="#f472b6" stroke-opacity=".55"/><circle cx="52" cy="536" r="3.2" fill="#f472b6"/><text x="62" y="540.5" font-size="12.5" font-weight="500">Git</text></g></g>
+<g class="pop" style="animation-delay:0.51s"><g class="bob" style="animation-delay:-0.32s"><rect x="105" y="522" width="74" height="28" rx="14" fill="#f472b6" fill-opacity=".12" stroke="#f472b6" stroke-opacity=".55"/><circle cx="119" cy="536" r="3.2" fill="#f472b6"/><text x="129" y="540.5" font-size="12.5" font-weight="500">Linux</text></g></g>
+<g class="pop" style="animation-delay:0.54s"><g class="bob" style="animation-delay:-1.28s"><rect x="187" y="522" width="66" height="28" rx="14" fill="#f472b6" fill-opacity=".12" stroke="#f472b6" stroke-opacity=".55"/><circle cx="201" cy="536" r="3.2" fill="#f472b6"/><text x="211" y="540.5" font-size="12.5" font-weight="500">Bash</text></g></g>
+<g class="pop" style="animation-delay:0.57s"><g class="bob" style="animation-delay:-2.24s"><rect x="261" y="522" width="74" height="28" rx="14" fill="#f472b6" fill-opacity=".12" stroke="#f472b6" stroke-opacity=".55"/><circle cx="275" cy="536" r="3.2" fill="#f472b6"/><text x="285" y="540.5" font-size="12.5" font-weight="500">Figma</text></g></g>
+<g class="pop" style="animation-delay:0.6s"><g class="bob" style="animation-delay:-3.2s"><rect x="343" y="522" width="89" height="28" rx="14" fill="#f472b6" fill-opacity=".12" stroke="#f472b6" stroke-opacity=".55"/><circle cx="357" cy="536" r="3.2" fill="#f472b6"/><text x="367" y="540.5" font-size="12.5" font-weight="500">Postman</text></g></g>
+<g class="pop" style="animation-delay:0.63s"><g class="bob" style="animation-delay:-0.64s"><rect x="440" y="522" width="66" height="28" rx="14" fill="#f472b6" fill-opacity=".12" stroke="#f472b6" stroke-opacity=".55"/><circle cx="454" cy="536" r="3.2" fill="#f472b6"/><text x="464" y="540.5" font-size="12.5" font-weight="500">Jest</text></g></g>
+<g class="pop" style="animation-delay:0.66s"><g class="bob" style="animation-delay:-1.6s"><rect x="514" y="522" width="89" height="28" rx="14" fill="#f472b6" fill-opacity=".12" stroke="#f472b6" stroke-opacity=".55"/><circle cx="528" cy="536" r="3.2" fill="#f472b6"/><text x="538" y="540.5" font-size="12.5" font-weight="500">Arduino</text></g></g>
+<g class="pop" style="animation-delay:0.69s"><g class="bob" style="animation-delay:-2.56s"><rect x="611" y="522" width="104" height="28" rx="14" fill="#f472b6" fill-opacity=".12" stroke="#f472b6" stroke-opacity=".55"/><circle cx="625" cy="536" r="3.2" fill="#f472b6"/><text x="635" y="540.5" font-size="12.5" font-weight="500">Photoshop</text></g></g>
+</g>
+
+<rect x="1" y="1" width="818" height="588" rx="16" fill="none" stroke="url(#kbd)" stroke-width="1.6"/>
+</svg>

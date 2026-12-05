@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="224" viewBox="0 0 400 224" role="img">
+<style>
+text{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;fill:#e6edf3}
+.mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Consolas,Menlo,monospace}
+.ttl{font-size:16px;font-weight:700}
+.lbl{font-size:12px;fill:#8b98b5}
+.cap{font-size:11px;font-weight:600;letter-spacing:1.4px;fill:#8b98b5}
+.tb{transform-box:fill-box;transform-origin:center}
+@keyframes pop{from{opacity:0;transform:scale(.72)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes drift1{0%,100%{transform:translate(0,0)}50%{transform:translate(46px,20px)}}
+@keyframes drift2{0%,100%{transform:translate(0,0)}50%{transform:translate(-40px,-16px)}}
+@keyframes twinkle{0%,100%{opacity:.14}50%{opacity:1}}
+@keyframes pulse{0%,100%{opacity:.45;transform:scale(.95)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes draw{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+@keyframes growX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes blink{50%{opacity:0}}
+@keyframes sweep{0%{transform:translateX(-160px)}50%,100%{transform:translateX(980px)}}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .6s cubic-bezier(.2,.9,.3,1.3) both}
+.rise{animation:rise .7s ease both}
+.bob{animation:bob 3.4s ease-in-out infinite}
+.d1{animation:drift1 14s ease-in-out infinite}
+.d2{animation:drift2 17s ease-in-out infinite}
+.live{transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-in-out infinite}
+.gx{transform-box:fill-box;transform-origin:left center;animation:growX 1s cubic-bezier(.22,1,.36,1) both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs>
+<linearGradient id="stbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#090e1d"/><stop offset="1" stop-color="#141b3c"/></linearGradient>
+<linearGradient id="stbd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00d9ff"/><stop offset=".5" stop-color="#7c3aed"/><stop offset="1" stop-color="#ff4d9d"/><animateTransform attributeName="gradientTransform" type="rotate" from="0 .5 .5" to="360 .5 .5" dur="8s" repeatCount="indefinite"/></linearGradient>
+<clipPath id="stcl"><rect x="1" y="1" width="398" height="222" rx="16"/></clipPath>
+<filter id="stbl" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="30"/></filter>
+</defs>
+<rect x="1" y="1" width="398" height="222" rx="16" fill="url(#stbg)"/>
+
+<g clip-path="url(#stcl)"><circle class="d1" cx="56" cy="40.32" r="116.48" fill="#00d9ff" opacity=".16" filter="url(#stbl)"/><circle class="d2" cx="360" cy="197.12" r="125.44" fill="#ff4d9d" opacity=".14" filter="url(#stbl)"/></g>
+<defs><filter id="ng" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<text class="ttl" x="24" y="36">Kavindu’s GitHub Stats</text>
+<rect x="24" y="45" width="42" height="3" rx="1.5" fill="#00d9ff"/>
+<circle class="live" cx="296" cy="31" r="3.5" fill="#34d399"/><text class="cap" x="305" y="35" style="font-size:10px;fill:#34d399">LIVE</text>
+<g transform="translate(364 32)">
+  <circle r="15" fill="none" stroke="#ffffff" stroke-opacity=".1" stroke-width="3"/>
+  <circle r="15" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" stroke-dasharray="49.01 94.25" transform="rotate(-90)" style="--len:49.01;animation:draw 1.3s ease .2s both"/>
+  <text y="4" text-anchor="middle" font-size="11.5" font-weight="800" style="fill:#38bdf8">B+</text>
+</g>
+<g class="pop" style="animation-delay:0s">
+<rect x="18" y="62" width="114" height="64" rx="12" fill="#fbbf24" fill-opacity=".07" stroke="#fbbf24" stroke-opacity=".28"/>
+<g transform="translate(28 73)" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:#fbbf24"><path d="M8 1.6l2 4.2 4.6.6-3.4 3.2.9 4.6L8 11.8 3.9 14.2l.9-4.6L1.4 6.4l4.6-.6z"/></g>
+<text class="lbl" x="48" y="85" style="font-size:11px">Stars earned</text>
+<text x="30" y="111" font-size="21" font-weight="800" filter="url(#ng)" style="fill:#fbbf24">3</text>
+<rect class="gx" x="30" y="118" width="90" height="2.2" rx="1.1" fill="#fbbf24" fill-opacity=".55" style="animation-delay:0.2s"/>
+</g>
+<g class="pop" style="animation-delay:0.08s">
+<rect x="140" y="62" width="114" height="64" rx="12" fill="#00d9ff" fill-opacity=".07" stroke="#00d9ff" stroke-opacity=".28"/>
+<g transform="translate(150 73)" fill="none" stroke="#00d9ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:#00d9ff"><circle cx="8" cy="8" r="3"/><path d="M1 8h4M11 8h4"/></g>
+<text class="lbl" x="170" y="85" style="font-size:11px">Commits</text>
+<text x="152" y="111" font-size="21" font-weight="800" filter="url(#ng)" style="fill:#00d9ff">0</text>
+<rect class="gx" x="152" y="118" width="90" height="2.2" rx="1.1" fill="#00d9ff" fill-opacity=".55" style="animation-delay:0.28s"/>
+</g>
+<g class="pop" style="animation-delay:0.16s">
+<rect x="262" y="62" width="114" height="64" rx="12" fill="#a78bfa" fill-opacity=".07" stroke="#a78bfa" stroke-opacity=".28"/>
+<g transform="translate(272 73)" fill="none" stroke="#a78bfa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:#a78bfa"><circle cx="4" cy="3.5" r="1.8"/><circle cx="4" cy="12.5" r="1.8"/><circle cx="12" cy="12.5" r="1.8"/><path d="M4 5.3v5.4M12 10.7V6.5a2 2 0 0 0-2-2H8.5"/></g>
+<text class="lbl" x="292" y="85" style="font-size:11px">Pull requests</text>
+<text x="274" y="111" font-size="21" font-weight="800" filter="url(#ng)" style="fill:#a78bfa">0</text>
+<rect class="gx" x="274" y="118" width="90" height="2.2" rx="1.1" fill="#a78bfa" fill-opacity=".55" style="animation-delay:0.36s"/>
+</g>
+<g class="pop" style="animation-delay:0.24s">
+<rect x="18" y="136" width="114" height="64" rx="12" fill="#fb7185" fill-opacity=".07" stroke="#fb7185" stroke-opacity=".28"/>
+<g transform="translate(28 147)" fill="none" stroke="#fb7185" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:#fb7185"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="1.2" fill="currentColor"/></g>
+<text class="lbl" x="48" y="159" style="font-size:11px">Issues</text>
+<text x="30" y="185" font-size="21" font-weight="800" filter="url(#ng)" style="fill:#fb7185">0</text>
+<rect class="gx" x="30" y="192" width="90" height="2.2" rx="1.1" fill="#fb7185" fill-opacity=".55" style="animation-delay:0.44s"/>
+</g>
+<g class="pop" style="animation-delay:0.32s">
+<rect x="140" y="136" width="114" height="64" rx="12" fill="#34d399" fill-opacity=".07" stroke="#34d399" stroke-opacity=".28"/>
+<g transform="translate(150 147)" fill="none" stroke="#34d399" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:#34d399"><path d="M3 2.5h8.5A1.5 1.5 0 0 1 13 4v9.5H4.5A1.5 1.5 0 0 1 3 12z"/><path d="M3 12h10"/></g>
+<text class="lbl" x="170" y="159" style="font-size:11px">Public repos</text>
+<text x="152" y="185" font-size="21" font-weight="800" filter="url(#ng)" style="fill:#34d399">12</text>
+<rect class="gx" x="152" y="192" width="90" height="2.2" rx="1.1" fill="#34d399" fill-opacity=".55" style="animation-delay:0.52s"/>
+</g>
+<g class="pop" style="animation-delay:0.4s">
+<rect x="262" y="136" width="114" height="64" rx="12" fill="#f472b6" fill-opacity=".07" stroke="#f472b6" stroke-opacity=".28"/>
+<g transform="translate(272 147)" fill="none" stroke="#f472b6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:#f472b6"><circle cx="8" cy="5" r="2.6"/><path d="M2.5 14c.6-3 3-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/></g>
+<text class="lbl" x="292" y="159" style="font-size:11px">Followers</text>
+<text x="274" y="185" font-size="21" font-weight="800" filter="url(#ng)" style="fill:#f472b6">6</text>
+<rect class="gx" x="274" y="192" width="90" height="2.2" rx="1.1" fill="#f472b6" fill-opacity=".55" style="animation-delay:0.6s"/>
+</g>
+
+<rect x="1" y="1" width="398" height="222" rx="16" fill="none" stroke="url(#stbd)" stroke-width="1.6"/>
+</svg>

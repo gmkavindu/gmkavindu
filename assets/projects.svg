@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="264" viewBox="0 0 820 264" role="img">
+<style>
+text{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;fill:#e6edf3}
+.mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Consolas,Menlo,monospace}
+.ttl{font-size:16px;font-weight:700}
+.lbl{font-size:12px;fill:#8b98b5}
+.cap{font-size:11px;font-weight:600;letter-spacing:1.4px;fill:#8b98b5}
+.tb{transform-box:fill-box;transform-origin:center}
+@keyframes pop{from{opacity:0;transform:scale(.72)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes drift1{0%,100%{transform:translate(0,0)}50%{transform:translate(46px,20px)}}
+@keyframes drift2{0%,100%{transform:translate(0,0)}50%{transform:translate(-40px,-16px)}}
+@keyframes twinkle{0%,100%{opacity:.14}50%{opacity:1}}
+@keyframes pulse{0%,100%{opacity:.45;transform:scale(.95)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes draw{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+@keyframes growX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes blink{50%{opacity:0}}
+@keyframes sweep{0%{transform:translateX(-160px)}50%,100%{transform:translateX(980px)}}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .6s cubic-bezier(.2,.9,.3,1.3) both}
+.rise{animation:rise .7s ease both}
+.bob{animation:bob 3.4s ease-in-out infinite}
+.d1{animation:drift1 14s ease-in-out infinite}
+.d2{animation:drift2 17s ease-in-out infinite}
+.live{transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-in-out infinite}
+.gx{transform-box:fill-box;transform-origin:left center;animation:growX 1s cubic-bezier(.22,1,.36,1) both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs>
+<linearGradient id="pjbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#090e1d"/><stop offset="1" stop-color="#141b3c"/></linearGradient>
+<linearGradient id="pjbd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00d9ff"/><stop offset=".5" stop-color="#7c3aed"/><stop offset="1" stop-color="#ff4d9d"/><animateTransform attributeName="gradientTransform" type="rotate" from="0 .5 .5" to="360 .5 .5" dur="8s" repeatCount="indefinite"/></linearGradient>
+<clipPath id="pjcl"><rect x="1" y="1" width="818" height="262" rx="16"/></clipPath>
+<filter id="pjbl" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="30"/></filter>
+</defs>
+<rect x="1" y="1" width="818" height="262" rx="16" fill="url(#pjbg)"/>
+
+<g clip-path="url(#pjcl)"><circle class="d1" cx="114.8" cy="47.52" r="137.28" fill="#00d9ff" opacity=".16" filter="url(#pjbl)"/><circle class="d2" cx="738" cy="232.32" r="147.84" fill="#ff4d9d" opacity=".14" filter="url(#pjbl)"/></g>
+<text class="ttl" x="24" y="36">Featured &amp; Recent Repositories</text>
+<text class="lbl" x="796" y="36" text-anchor="end">Auto-synced from GitHub</text>
+<rect x="24" y="45" width="42" height="3" rx="1.5" fill="#34d399"/>
+<g class="rise" style="animation-delay:0.08s">
+<rect x="24" y="62" width="380" height="82" rx="12" fill="#4F5D95" fill-opacity=".06" stroke="#4F5D95" stroke-opacity=".32"/>
+<g transform="translate(38 76)" fill="none" stroke="#4F5D95" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2.5h8.5A1.5 1.5 0 0 1 13 4v9.5H4.5A1.5 1.5 0 0 1 3 12z"/><path d="M3 12h10"/></g>
+<text x="60" y="89" font-size="14" font-weight="700">fintrack</text>
+
+<text class="lbl" x="38" y="109" style="font-size:11.5px">Open-source PHP repository · pushed 2026-03-22</text>
+<circle cx="43" cy="128" r="4.2" fill="#4F5D95"/>
+<text class="lbl" x="53" y="132" style="font-size:11px;fill:#cbd5e1">PHP</text>
+<text class="lbl" x="184" y="132" style="font-size:11px">★ 1</text>
+<text class="lbl" x="239" y="132" style="font-size:11px">⑂ 0</text>
+<text class="mono" x="390" y="132" text-anchor="end" font-size="10.5" style="fill:#64748b">2026-03-22</text>
+</g>
+<g class="rise" style="animation-delay:0.18s">
+<rect x="416" y="62" width="380" height="82" rx="12" fill="#f1e05a" fill-opacity=".06" stroke="#f1e05a" stroke-opacity=".32"/>
+<g transform="translate(430 76)" fill="none" stroke="#f1e05a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2.5h8.5A1.5 1.5 0 0 1 13 4v9.5H4.5A1.5 1.5 0 0 1 3 12z"/><path d="M3 12h10"/></g>
+<text x="452" y="89" font-size="14" font-weight="700">PennyWise</text>
+
+<text class="lbl" x="430" y="109" style="font-size:11.5px">Pennywise is a comprehensive financial management web…</text>
+<circle cx="435" cy="128" r="4.2" fill="#f1e05a"/>
+<text class="lbl" x="445" y="132" style="font-size:11px;fill:#cbd5e1">JavaScript</text>
+<text class="lbl" x="576" y="132" style="font-size:11px">★ 1</text>
+<text class="lbl" x="631" y="132" style="font-size:11px">⑂ 0</text>
+<text class="mono" x="782" y="132" text-anchor="end" font-size="10.5" style="fill:#64748b">2024-08-31</text>
+</g>
+<g class="rise" style="animation-delay:0.28s">
+<rect x="24" y="156" width="380" height="82" rx="12" fill="#f1e05a" fill-opacity=".06" stroke="#f1e05a" stroke-opacity=".32"/>
+<g transform="translate(38 170)" fill="none" stroke="#f1e05a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2.5h8.5A1.5 1.5 0 0 1 13 4v9.5H4.5A1.5 1.5 0 0 1 3 12z"/><path d="M3 12h10"/></g>
+<text x="60" y="183" font-size="14" font-weight="700">instagram</text>
+
+<text class="lbl" x="38" y="203" style="font-size:11.5px">Open-source JavaScript repository · pushed 2024-04-13</text>
+<circle cx="43" cy="222" r="4.2" fill="#f1e05a"/>
+<text class="lbl" x="53" y="226" style="font-size:11px;fill:#cbd5e1">JavaScript</text>
+<text class="lbl" x="184" y="226" style="font-size:11px">★ 1</text>
+<text class="lbl" x="239" y="226" style="font-size:11px">⑂ 0</text>
+<text class="mono" x="390" y="226" text-anchor="end" font-size="10.5" style="fill:#64748b">2024-04-13</text>
+</g>
+<g class="rise" style="animation-delay:0.38s">
+<rect x="416" y="156" width="380" height="82" rx="12" fill="#f1e05a" fill-opacity=".06" stroke="#f1e05a" stroke-opacity=".32"/>
+<g transform="translate(430 170)" fill="none" stroke="#f1e05a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2.5h8.5A1.5 1.5 0 0 1 13 4v9.5H4.5A1.5 1.5 0 0 1 3 12z"/><path d="M3 12h10"/></g>
+<text x="452" y="183" font-size="14" font-weight="700">PennyWise-Test</text>
+
+<text class="lbl" x="430" y="203" style="font-size:11.5px">Open-source JavaScript repository · pushed 2024-09-01</text>
+<circle cx="435" cy="222" r="4.2" fill="#f1e05a"/>
+<text class="lbl" x="445" y="226" style="font-size:11px;fill:#cbd5e1">JavaScript</text>
+<text class="lbl" x="576" y="226" style="font-size:11px">★ 0</text>
+<text class="lbl" x="631" y="226" style="font-size:11px">⑂ 0</text>
+<text class="mono" x="782" y="226" text-anchor="end" font-size="10.5" style="fill:#64748b">2024-09-01</text>
+</g>
+
+<rect x="1" y="1" width="818" height="262" rx="16" fill="none" stroke="url(#pjbd)" stroke-width="1.6"/>
+</svg>

@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="278" viewBox="0 0 820 278" role="img">
+<style>
+text{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;fill:#e6edf3}
+.mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Consolas,Menlo,monospace}
+.ttl{font-size:16px;font-weight:700}
+.lbl{font-size:12px;fill:#8b98b5}
+.cap{font-size:11px;font-weight:600;letter-spacing:1.4px;fill:#8b98b5}
+.tb{transform-box:fill-box;transform-origin:center}
+@keyframes pop{from{opacity:0;transform:scale(.72)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes drift1{0%,100%{transform:translate(0,0)}50%{transform:translate(46px,20px)}}
+@keyframes drift2{0%,100%{transform:translate(0,0)}50%{transform:translate(-40px,-16px)}}
+@keyframes twinkle{0%,100%{opacity:.14}50%{opacity:1}}
+@keyframes pulse{0%,100%{opacity:.45;transform:scale(.95)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes draw{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+@keyframes growX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes blink{50%{opacity:0}}
+@keyframes sweep{0%{transform:translateX(-160px)}50%,100%{transform:translateX(980px)}}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .6s cubic-bezier(.2,.9,.3,1.3) both}
+.rise{animation:rise .7s ease both}
+.bob{animation:bob 3.4s ease-in-out infinite}
+.d1{animation:drift1 14s ease-in-out infinite}
+.d2{animation:drift2 17s ease-in-out infinite}
+.live{transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-in-out infinite}
+.gx{transform-box:fill-box;transform-origin:left center;animation:growX 1s cubic-bezier(.22,1,.36,1) both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+@keyframes scan{0%{transform:translateY(0);opacity:0}15%{opacity:.35}85%{opacity:.35}100%{transform:translateY(192px);opacity:0}}
+@keyframes holo{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes codePulse{0%,100%{opacity:.45}50%{opacity:1}}
+.scan{animation:scan 5.5s ease-in-out infinite}
+.holo{animation:holo 4.2s ease-in-out infinite}
+.cp1{animation:codePulse 2.1s ease-in-out infinite}
+.cp2{animation:codePulse 2.7s ease-in-out .4s infinite}
+.cp3{animation:codePulse 1.9s ease-in-out .8s infinite}
+.caret{animation:blink 1s steps(1) infinite}
+</style>
+<defs>
+<linearGradient id="abbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#090e1d"/><stop offset="1" stop-color="#141b3c"/></linearGradient>
+<linearGradient id="abbd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00d9ff"/><stop offset=".5" stop-color="#7c3aed"/><stop offset="1" stop-color="#ff4d9d"/><animateTransform attributeName="gradientTransform" type="rotate" from="0 .5 .5" to="360 .5 .5" dur="8s" repeatCount="indefinite"/></linearGradient>
+<clipPath id="abcl"><rect x="1" y="1" width="818" height="276" rx="16"/></clipPath>
+<filter id="abbl" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="30"/></filter>
+</defs>
+<rect x="1" y="1" width="818" height="276" rx="16" fill="url(#abbg)"/>
+<pattern id="abpt" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#ffffff" stroke-opacity=".035" stroke-width="1"/></pattern><rect x="1" y="1" width="818" height="276" rx="16" fill="url(#abpt)"/>
+<g clip-path="url(#abcl)"><circle class="d1" cx="114.8" cy="50.04" r="144.56" fill="#00d9ff" opacity=".16" filter="url(#abbl)"/><circle class="d2" cx="738" cy="244.64" r="155.68" fill="#ff4d9d" opacity=".14" filter="url(#abbl)"/></g>
+
+<defs>
+<linearGradient id="absc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00d9ff" stop-opacity="0"/><stop offset=".5" stop-color="#00d9ff" stop-opacity=".14"/><stop offset="1" stop-color="#00d9ff" stop-opacity="0"/></linearGradient>
+<clipPath id="abed"><rect x="22" y="54" width="452" height="202" rx="10"/></clipPath>
+</defs>
+
+<!-- Left: Animated IDE Window -->
+<rect x="22" y="22" width="452" height="234" rx="12" fill="#070b18" stroke="#334155" stroke-opacity=".6"/>
+<path d="M22 34a12 12 0 0 1 12-12h428a12 12 0 0 1 12 12v20H22Z" fill="#0f172a"/>
+<circle cx="40" cy="38" r="5" fill="#fb7185"/>
+<circle cx="57" cy="38" r="5" fill="#fbbf24"/>
+<circle cx="74" cy="38" r="5" fill="#34d399"/>
+<text class="mono" x="248" y="42" text-anchor="middle" font-size="11" style="fill:#94a3b8">kavindu.profile.ts</text>
+<circle class="live" cx="424" cy="38" r="3.5" fill="#34d399"/>
+<text class="mono" x="433" y="41.5" font-size="10" style="fill:#34d399">LIVE</text>
+<g clip-path="url(#abed)">
+  <rect class="scan" x="22" y="54" width="452" height="22" fill="url(#absc)"/>
+</g>
+<g class="rise" style="animation-delay:0s"><text class="mono" x="34" y="84" font-size="11" style="fill:#475569">01</text><text class="mono" x="58" y="84" font-size="11.5"><tspan style="fill:#a78bfa">const </tspan><tspan style="fill:#00d9ff">developer </tspan><tspan style="fill:#cbd5e1">= </tspan><tspan style="fill:#fbbf24">{</tspan></text></g>
+<g class="rise" style="animation-delay:0.05s"><text class="mono" x="34" y="102.5" font-size="11" style="fill:#475569">02</text><text class="mono" x="58" y="102.5" font-size="11.5"><tspan style="fill:#8b98b5">  name: </tspan><tspan style="fill:#34d399">&quot;Kavindu Mihiran&quot;,</tspan></text></g>
+<g class="rise" style="animation-delay:0.1s"><text class="mono" x="34" y="121" font-size="11" style="fill:#475569">03</text><text class="mono" x="58" y="121" font-size="11.5"><tspan style="fill:#8b98b5">  role: </tspan><tspan style="fill:#34d399">&quot;Full Stack Developer &amp; AI Enthusiast&quot;,</tspan></text></g>
+<g class="rise" style="animation-delay:0.15s"><text class="mono" x="34" y="139.5" font-size="11" style="fill:#475569">04</text><text class="mono" x="58" y="139.5" font-size="11.5"><tspan style="fill:#8b98b5">  location: </tspan><tspan style="fill:#fbbf24">&quot;Matara, Sri Lanka&quot;,</tspan></text></g>
+<g class="rise" style="animation-delay:0.2s"><text class="mono" x="34" y="158" font-size="11" style="fill:#475569">05</text><text class="mono" x="58" y="158" font-size="11.5"><tspan style="fill:#8b98b5">  website: </tspan><tspan style="fill:#38bdf8">&quot;gmkavindu.tech&quot;,</tspan></text></g>
+<g class="rise" style="animation-delay:0.25s"><text class="mono" x="34" y="176.5" font-size="11" style="fill:#475569">06</text><text class="mono" x="58" y="176.5" font-size="11.5"><tspan style="fill:#8b98b5">  focus: </tspan><tspan style="fill:#f472b6">[&quot;Web&quot;, &quot;AI/ML&quot;, &quot;Cloud&quot;, &quot;Mobile&quot;],</tspan></text></g>
+<g class="rise" style="animation-delay:0.3s"><text class="mono" x="34" y="195" font-size="11" style="fill:#475569">07</text><text class="mono" x="58" y="195" font-size="11.5"><tspan style="fill:#8b98b5">  learning: </tspan><tspan style="fill:#34d399">&quot;System Design &amp; DevOps&quot;,</tspan></text></g>
+<g class="rise" style="animation-delay:0.35s"><text class="mono" x="34" y="213.5" font-size="11" style="fill:#475569">08</text><text class="mono" x="58" y="213.5" font-size="11.5"><tspan style="fill:#8b98b5">  funFact: </tspan><tspan style="fill:#fb7185">&quot;console.log() &gt; breakpoints&quot;,</tspan></text></g>
+<g class="rise" style="animation-delay:0.4s"><text class="mono" x="34" y="232" font-size="11" style="fill:#475569">09</text><text class="mono" x="58" y="232" font-size="11.5"><tspan style="fill:#fbbf24">}</tspan><tspan style="fill:#cbd5e1">; </tspan><tspan style="fill:#64748b">// shipping scalable code daily</tspan></text><rect class="caret" x="298" y="222" width="6" height="12" rx="1" style="fill:#00d9ff"/></g>
+
+
+<!-- Right Top: Holographic Developer Workstation -->
+<rect x="492" y="22" width="302" height="128" rx="12" fill="#070b18" fill-opacity=".85" stroke="#7c3aed" stroke-opacity=".35"/>
+<g class="holo">
+  <!-- Monitor screen -->
+  <rect x="524" y="38" width="146" height="84" rx="8" fill="#0d1530" stroke="#00d9ff" stroke-opacity=".6" stroke-width="1.5"/>
+  <rect x="530" y="44" width="134" height="68" rx="4" fill="#060a17"/>
+  <!-- Animated code lines inside monitor -->
+  <rect class="cp1" x="538" y="53" width="48" height="5" rx="2.5" fill="#a78bfa"/>
+  <rect class="cp2" x="592" y="53" width="32" height="5" rx="2.5" fill="#00d9ff"/>
+  <rect class="cp3" x="546" y="65" width="76" height="5" rx="2.5" fill="#34d399"/>
+  <rect class="cp1" x="546" y="77" width="54" height="5" rx="2.5" fill="#ff4d9d"/>
+  <rect class="cp2" x="606" y="77" width="38" height="5" rx="2.5" fill="#fbbf24"/>
+  <rect class="cp3" x="546" y="89" width="88" height="5" rx="2.5" fill="#38bdf8"/>
+  <rect class="cp1" x="538" y="101" width="36" height="5" rx="2.5" fill="#a78bfa"/>
+  <!-- Monitor stand -->
+  <path d="M585 122h24l4 10h-32z" fill="#1e293b"/>
+  <rect x="572" y="132" width="50" height="4" rx="2" fill="#38bdf8" fill-opacity=".6"/>
+</g>
+<!-- Orbiting AI / Cloud Node -->
+<g transform="translate(734 84)">
+  <circle r="34" fill="none" stroke="#00d9ff" stroke-opacity=".28" stroke-dasharray="4 6">
+    <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="14s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="24" fill="none" stroke="#ff4d9d" stroke-opacity=".4" stroke-dasharray="3 7">
+    <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="10s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="15" fill="#151e3f" stroke="#a78bfa" stroke-width="1.5"/>
+  <text class="mono" x="0" y="4" text-anchor="middle" font-size="10.5" font-weight="700" style="fill:#00d9ff">&lt;/&gt;</text>
+  <circle cx="34" cy="0" r="3" fill="#00d9ff">
+    <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="14s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="-24" cy="0" r="2.5" fill="#ff4d9d">
+    <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="10s" repeatCount="indefinite"/>
+  </circle>
+</g>
+
+<!-- Right Bottom: Auto-Updating Telemetry Grid -->
+<g class="pop" style="animation-delay:0.25s">
+<rect x="492" y="160" width="146" height="42" rx="10" fill="#00d9ff" fill-opacity=".08" stroke="#00d9ff" stroke-opacity=".35"/>
+<text class="cap" x="504" y="176" style="font-size:9.5px;fill:#00d9ff">MEMBER SINCE</text>
+<text x="504" y="193" font-size="13" font-weight="700">Jun 2023</text>
+</g>
+<g class="pop" style="animation-delay:0.34s">
+<rect x="648" y="160" width="146" height="42" rx="10" fill="#a78bfa" fill-opacity=".08" stroke="#a78bfa" stroke-opacity=".35"/>
+<text class="cap" x="660" y="176" style="font-size:9.5px;fill:#a78bfa">ALL-TIME IMPACT</text>
+<text x="660" y="193" font-size="13" font-weight="700">0 contribs</text>
+</g>
+<g class="pop" style="animation-delay:0.43s">
+<rect x="492" y="210" width="146" height="42" rx="10" fill="#34d399" fill-opacity=".08" stroke="#34d399" stroke-opacity=".35"/>
+<text class="cap" x="504" y="226" style="font-size:9.5px;fill:#34d399">PUBLIC REPOS</text>
+<text x="504" y="243" font-size="13" font-weight="700">12 built</text>
+</g>
+<g class="pop" style="animation-delay:0.52s">
+<rect x="648" y="210" width="146" height="42" rx="10" fill="#fbbf24" fill-opacity=".08" stroke="#fbbf24" stroke-opacity=".35"/>
+<text class="cap" x="660" y="226" style="font-size:9.5px;fill:#fbbf24">TOP LANGUAGE</text>
+<text x="660" y="243" font-size="13" font-weight="700">JavaScript</text>
+</g>
+
+
+<rect x="1" y="1" width="818" height="276" rx="16" fill="none" stroke="url(#abbd)" stroke-width="1.6"/>
+</svg>

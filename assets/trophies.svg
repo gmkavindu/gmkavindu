@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="216" viewBox="0 0 820 216" role="img">
+<style>
+text{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;fill:#e6edf3}
+.mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Consolas,Menlo,monospace}
+.ttl{font-size:16px;font-weight:700}
+.lbl{font-size:12px;fill:#8b98b5}
+.cap{font-size:11px;font-weight:600;letter-spacing:1.4px;fill:#8b98b5}
+.tb{transform-box:fill-box;transform-origin:center}
+@keyframes pop{from{opacity:0;transform:scale(.72)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes drift1{0%,100%{transform:translate(0,0)}50%{transform:translate(46px,20px)}}
+@keyframes drift2{0%,100%{transform:translate(0,0)}50%{transform:translate(-40px,-16px)}}
+@keyframes twinkle{0%,100%{opacity:.14}50%{opacity:1}}
+@keyframes pulse{0%,100%{opacity:.45;transform:scale(.95)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes draw{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+@keyframes growX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes blink{50%{opacity:0}}
+@keyframes sweep{0%{transform:translateX(-160px)}50%,100%{transform:translateX(980px)}}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .6s cubic-bezier(.2,.9,.3,1.3) both}
+.rise{animation:rise .7s ease both}
+.bob{animation:bob 3.4s ease-in-out infinite}
+.d1{animation:drift1 14s ease-in-out infinite}
+.d2{animation:drift2 17s ease-in-out infinite}
+.live{transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-in-out infinite}
+.gx{transform-box:fill-box;transform-origin:left center;animation:growX 1s cubic-bezier(.22,1,.36,1) both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@keyframes trSweep{0%{transform:translateX(-40px) skewX(-18deg)}45%,100%{transform:translateX(210px) skewX(-18deg)}}</style>
+<defs>
+<linearGradient id="trbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#090e1d"/><stop offset="1" stop-color="#141b3c"/></linearGradient>
+<linearGradient id="trbd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00d9ff"/><stop offset=".5" stop-color="#7c3aed"/><stop offset="1" stop-color="#ff4d9d"/><animateTransform attributeName="gradientTransform" type="rotate" from="0 .5 .5" to="360 .5 .5" dur="8s" repeatCount="indefinite"/></linearGradient>
+<clipPath id="trcl"><rect x="1" y="1" width="818" height="214" rx="16"/></clipPath>
+<filter id="trbl" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="30"/></filter>
+</defs>
+<rect x="1" y="1" width="818" height="214" rx="16" fill="url(#trbg)"/>
+
+<g clip-path="url(#trcl)"><circle class="d1" cx="114.8" cy="38.88" r="112.32" fill="#00d9ff" opacity=".16" filter="url(#trbl)"/><circle class="d2" cx="738" cy="190.08" r="120.96" fill="#ff4d9d" opacity=".14" filter="url(#trbl)"/></g>
+<defs><linearGradient id="trsh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".14"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<text class="ttl" x="24" y="36">Achievements &amp; Trophies</text>
+<text class="lbl" x="796" y="36" text-anchor="end">Earned dynamically from live GitHub telemetry</text>
+<rect x="24" y="45" width="42" height="3" rx="1.5" fill="#fbbf24"/>
+<g class="pop" style="animation-delay:0s">
+<clipPath id="trc0"><rect x="22" y="62" width="122" height="134" rx="12"/></clipPath>
+<rect x="22" y="62" width="122" height="134" rx="12" fill="#94a3b8" fill-opacity=".07" stroke="#94a3b8" stroke-opacity=".35"/>
+<g clip-path="url(#trc0)"><rect x="-38" y="62" width="38" height="134" fill="url(#trsh)" style="animation:trSweep 4.5s ease-in-out 0s infinite" transform="skewX(-18)"/></g>
+<rect x="102" y="70" width="34" height="18" rx="9" fill="#94a3b8" fill-opacity=".2" stroke="#94a3b8" stroke-opacity=".5"/>
+<text class="mono" x="119" y="82.5" text-anchor="middle" font-size="10.5" font-weight="800" style="fill:#94a3b8">C</text>
+<circle cx="83" cy="114" r="22" fill="#94a3b8" fill-opacity=".12" stroke="#94a3b8" stroke-opacity=".45"/>
+<g transform="translate(71 102) scale(1.5)" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 1.5L3.5 9H8l-1 5.5L12.5 7H8z"/></g>
+<text x="83" y="154" text-anchor="middle" font-size="12" font-weight="700">Commits</text>
+<text class="lbl" x="83" y="171" text-anchor="middle" style="font-size:11px;fill:#94a3b8">0</text>
+<rect x="36" y="181" width="94" height="3.5" rx="1.75" fill="#ffffff" fill-opacity=".08"/>
+<rect class="gx" x="36" y="181" width="11.28" height="3.5" rx="1.75" fill="#94a3b8" style="animation-delay:0.25s"/>
+</g>
+<g class="pop" style="animation-delay:0.08s">
+<clipPath id="trc1"><rect x="152" y="62" width="122" height="134" rx="12"/></clipPath>
+<rect x="152" y="62" width="122" height="134" rx="12" fill="#94a3b8" fill-opacity=".07" stroke="#94a3b8" stroke-opacity=".35"/>
+<g clip-path="url(#trc1)"><rect x="92" y="62" width="38" height="134" fill="url(#trsh)" style="animation:trSweep 4.9s ease-in-out 0.35s infinite" transform="skewX(-18)"/></g>
+<rect x="232" y="70" width="34" height="18" rx="9" fill="#94a3b8" fill-opacity=".2" stroke="#94a3b8" stroke-opacity=".5"/>
+<text class="mono" x="249" y="82.5" text-anchor="middle" font-size="10.5" font-weight="800" style="fill:#94a3b8">C</text>
+<circle cx="213" cy="114" r="22" fill="#94a3b8" fill-opacity=".12" stroke="#94a3b8" stroke-opacity=".45"/>
+<g transform="translate(201 102) scale(1.5)" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 2.5h7v4a3.5 3.5 0 0 1-7 0zM4.5 3.5H2.5a1 1 0 0 0-1 1v1a2.5 2.5 0 0 0 3 2.4M11.5 3.5h2a1 1 0 0 1 1 1v1a2.5 2.5 0 0 1-3 2.4M8 10v3.5M5 13.5h6"/></g>
+<text x="213" y="154" text-anchor="middle" font-size="12" font-weight="700">Contributions</text>
+<text class="lbl" x="213" y="171" text-anchor="middle" style="font-size:11px;fill:#94a3b8">0</text>
+<rect x="166" y="181" width="94" height="3.5" rx="1.75" fill="#ffffff" fill-opacity=".08"/>
+<rect class="gx" x="166" y="181" width="11.28" height="3.5" rx="1.75" fill="#94a3b8" style="animation-delay:0.33s"/>
+</g>
+<g class="pop" style="animation-delay:0.16s">
+<clipPath id="trc2"><rect x="282" y="62" width="122" height="134" rx="12"/></clipPath>
+<rect x="282" y="62" width="122" height="134" rx="12" fill="#94a3b8" fill-opacity=".07" stroke="#94a3b8" stroke-opacity=".35"/>
+<g clip-path="url(#trc2)"><rect x="222" y="62" width="38" height="134" fill="url(#trsh)" style="animation:trSweep 5.3s ease-in-out 0.7s infinite" transform="skewX(-18)"/></g>
+<rect x="362" y="70" width="34" height="18" rx="9" fill="#94a3b8" fill-opacity=".2" stroke="#94a3b8" stroke-opacity=".5"/>
+<text class="mono" x="379" y="82.5" text-anchor="middle" font-size="10.5" font-weight="800" style="fill:#94a3b8">C</text>
+<circle cx="343" cy="114" r="22" fill="#94a3b8" fill-opacity=".12" stroke="#94a3b8" stroke-opacity=".45"/>
+<g transform="translate(331 102) scale(1.5)" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14A5.5 5.5 0 0 1 3 8.5c0-2.5 1.8-4.5 3.5-6-.2 1.8.8 3 2 3.5C8.2 4 9.5 2 11 1.5c1 2 2.5 4 2.5 7A5.5 5.5 0 0 1 8.5 14z"/></g>
+<text x="343" y="154" text-anchor="middle" font-size="12" font-weight="700">Max Streak</text>
+<text class="lbl" x="343" y="171" text-anchor="middle" style="font-size:11px;fill:#94a3b8">0 days</text>
+<rect x="296" y="181" width="94" height="3.5" rx="1.75" fill="#ffffff" fill-opacity=".08"/>
+<rect class="gx" x="296" y="181" width="11.28" height="3.5" rx="1.75" fill="#94a3b8" style="animation-delay:0.41s"/>
+</g>
+<g class="pop" style="animation-delay:0.24s">
+<clipPath id="trc3"><rect x="412" y="62" width="122" height="134" rx="12"/></clipPath>
+<rect x="412" y="62" width="122" height="134" rx="12" fill="#34d399" fill-opacity=".07" stroke="#34d399" stroke-opacity=".35"/>
+<g clip-path="url(#trc3)"><rect x="352" y="62" width="38" height="134" fill="url(#trsh)" style="animation:trSweep 5.7s ease-in-out 1.05s infinite" transform="skewX(-18)"/></g>
+<rect x="492" y="70" width="34" height="18" rx="9" fill="#34d399" fill-opacity=".2" stroke="#34d399" stroke-opacity=".5"/>
+<text class="mono" x="509" y="82.5" text-anchor="middle" font-size="10.5" font-weight="800" style="fill:#34d399">A</text>
+<circle cx="473" cy="114" r="22" fill="#34d399" fill-opacity=".12" stroke="#34d399" stroke-opacity=".45"/>
+<g transform="translate(461 102) scale(1.5)" fill="none" stroke="#34d399" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2L2 5l6 3 6-3zM2 8l6 3 6-3M2 11l6 3 6-3"/></g>
+<text x="473" y="154" text-anchor="middle" font-size="12" font-weight="700">Repositories</text>
+<text class="lbl" x="473" y="171" text-anchor="middle" style="font-size:11px;fill:#34d399">12 repos</text>
+<rect x="426" y="181" width="94" height="3.5" rx="1.75" fill="#ffffff" fill-opacity=".08"/>
+<rect class="gx" x="426" y="181" width="53.71" height="3.5" rx="1.75" fill="#34d399" style="animation-delay:0.49s"/>
+</g>
+<g class="pop" style="animation-delay:0.32s">
+<clipPath id="trc4"><rect x="542" y="62" width="122" height="134" rx="12"/></clipPath>
+<rect x="542" y="62" width="122" height="134" rx="12" fill="#a78bfa" fill-opacity=".07" stroke="#a78bfa" stroke-opacity=".35"/>
+<g clip-path="url(#trc4)"><rect x="482" y="62" width="38" height="134" fill="url(#trsh)" style="animation:trSweep 6.1s ease-in-out 1.4s infinite" transform="skewX(-18)"/></g>
+<rect x="622" y="70" width="34" height="18" rx="9" fill="#a78bfa" fill-opacity=".2" stroke="#a78bfa" stroke-opacity=".5"/>
+<text class="mono" x="639" y="82.5" text-anchor="middle" font-size="10.5" font-weight="800" style="fill:#a78bfa">AA</text>
+<circle cx="603" cy="114" r="22" fill="#a78bfa" fill-opacity=".12" stroke="#a78bfa" stroke-opacity=".45"/>
+<g transform="translate(591 102) scale(1.5)" fill="none" stroke="#a78bfa" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 4.5L2 8l3.5 3.5M10.5 4.5L14 8l-3.5 3.5M9 3L7 13"/></g>
+<text x="603" y="154" text-anchor="middle" font-size="12" font-weight="700">Polyglot</text>
+<text class="lbl" x="603" y="171" text-anchor="middle" style="font-size:11px;fill:#a78bfa">6 langs</text>
+<rect x="556" y="181" width="94" height="3.5" rx="1.75" fill="#ffffff" fill-opacity=".08"/>
+<rect class="gx" x="556" y="181" width="14.1" height="3.5" rx="1.75" fill="#a78bfa" style="animation-delay:0.57s"/>
+</g>
+<g class="pop" style="animation-delay:0.4s">
+<clipPath id="trc5"><rect x="672" y="62" width="122" height="134" rx="12"/></clipPath>
+<rect x="672" y="62" width="122" height="134" rx="12" fill="#38bdf8" fill-opacity=".07" stroke="#38bdf8" stroke-opacity=".35"/>
+<g clip-path="url(#trc5)"><rect x="612" y="62" width="38" height="134" fill="url(#trsh)" style="animation:trSweep 6.5s ease-in-out 1.75s infinite" transform="skewX(-18)"/></g>
+<rect x="752" y="70" width="34" height="18" rx="9" fill="#38bdf8" fill-opacity=".2" stroke="#38bdf8" stroke-opacity=".5"/>
+<text class="mono" x="769" y="82.5" text-anchor="middle" font-size="10.5" font-weight="800" style="fill:#38bdf8">B</text>
+<circle cx="733" cy="114" r="22" fill="#38bdf8" fill-opacity=".12" stroke="#38bdf8" stroke-opacity=".45"/>
+<g transform="translate(721 102) scale(1.5)" fill="none" stroke="#38bdf8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5l2 4.1 4.5.7-3.3 3.2.8 4.5L8 11.8 4 14l.8-4.5L1.5 6.3 6 5.6z"/></g>
+<text x="733" y="154" text-anchor="middle" font-size="12" font-weight="700">Community</text>
+<text class="lbl" x="733" y="171" text-anchor="middle" style="font-size:11px;fill:#38bdf8">9 pts</text>
+<rect x="686" y="181" width="94" height="3.5" rx="1.75" fill="#ffffff" fill-opacity=".08"/>
+<rect class="gx" x="686" y="181" width="80.57" height="3.5" rx="1.75" fill="#38bdf8" style="animation-delay:0.65s"/>
+</g>
+
+<rect x="1" y="1" width="818" height="214" rx="16" fill="none" stroke="url(#trbd)" stroke-width="1.6"/>
+</svg>

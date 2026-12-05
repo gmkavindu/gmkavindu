@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="26" viewBox="0 0 820 26" role="img">
+<defs>
+<linearGradient id="dl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00d9ff" stop-opacity="0"/><stop offset=".25" stop-color="#00d9ff"/><stop offset=".5" stop-color="#a855f7"/><stop offset=".75" stop-color="#ff4d9d"/><stop offset="1" stop-color="#ff4d9d" stop-opacity="0"/></linearGradient>
+<filter id="dg" x="-100%" y="-300%" width="300%" height="700%"><feGaussianBlur stdDeviation="4"/></filter>
+</defs>
+<rect x="20" y="12" width="780" height="2" rx="1" fill="url(#dl)"/>
+<circle r="7" cy="13" fill="#00d9ff" filter="url(#dg)"><animate attributeName="cx" values="30;790;30" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/></circle>
+<circle r="2.5" cy="13" fill="#fff"><animate attributeName="cx" values="30;790;30" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/></circle>
+<circle r="6" cy="13" fill="#ff4d9d" filter="url(#dg)"><animate attributeName="cx" values="790;30;790" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/></circle>
+<circle r="2" cy="13" fill="#fff"><animate attributeName="cx" values="790;30;790" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/></circle>
+<g transform="translate(410 13)"><rect x="-5" y="-5" width="10" height="10" rx="2" fill="#a855f7"><animateTransform attributeName="transform" type="rotate" from="45" to="405" dur="8s" repeatCount="indefinite"/></rect></g>
+</svg>

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="232" viewBox="0 0 820 232" role="img">
+<style>
+text{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;fill:#e6edf3}
+.mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Consolas,Menlo,monospace}
+.ttl{font-size:16px;font-weight:700}
+.lbl{font-size:12px;fill:#8b98b5}
+.cap{font-size:11px;font-weight:600;letter-spacing:1.4px;fill:#8b98b5}
+.tb{transform-box:fill-box;transform-origin:center}
+@keyframes pop{from{opacity:0;transform:scale(.72)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes drift1{0%,100%{transform:translate(0,0)}50%{transform:translate(46px,20px)}}
+@keyframes drift2{0%,100%{transform:translate(0,0)}50%{transform:translate(-40px,-16px)}}
+@keyframes twinkle{0%,100%{opacity:.14}50%{opacity:1}}
+@keyframes pulse{0%,100%{opacity:.45;transform:scale(.95)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes draw{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+@keyframes growX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes blink{50%{opacity:0}}
+@keyframes sweep{0%{transform:translateX(-160px)}50%,100%{transform:translateX(980px)}}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .6s cubic-bezier(.2,.9,.3,1.3) both}
+.rise{animation:rise .7s ease both}
+.bob{animation:bob 3.4s ease-in-out infinite}
+.d1{animation:drift1 14s ease-in-out infinite}
+.d2{animation:drift2 17s ease-in-out infinite}
+.live{transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-in-out infinite}
+.gx{transform-box:fill-box;transform-origin:left center;animation:growX 1s cubic-bezier(.22,1,.36,1) both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@keyframes barUp{from{transform:scaleY(0)}to{transform:none}}.barY{transform-box:fill-box;transform-origin:50% 100%;animation:barUp .9s cubic-bezier(.2,.8,.2,1) both}</style>
+<defs>
+<linearGradient id="acbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#090e1d"/><stop offset="1" stop-color="#141b3c"/></linearGradient>
+<linearGradient id="acbd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00d9ff"/><stop offset=".5" stop-color="#7c3aed"/><stop offset="1" stop-color="#ff4d9d"/><animateTransform attributeName="gradientTransform" type="rotate" from="0 .5 .5" to="360 .5 .5" dur="8s" repeatCount="indefinite"/></linearGradient>
+<clipPath id="accl"><rect x="1" y="1" width="818" height="230" rx="16"/></clipPath>
+<filter id="acbl" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="30"/></filter>
+</defs>
+<rect x="1" y="1" width="818" height="230" rx="16" fill="url(#acbg)"/>
+
+<g clip-path="url(#accl)"><circle class="d1" cx="114.8" cy="41.76" r="120.64" fill="#00d9ff" opacity=".16" filter="url(#acbl)"/><circle class="d2" cx="738" cy="204.16" r="129.92" fill="#ff4d9d" opacity=".14" filter="url(#acbl)"/></g>
+<defs>
+<linearGradient id="acg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00d9ff"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#ff4d9d"/></linearGradient>
+<linearGradient id="aca" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00d9ff" stop-opacity=".30"/><stop offset=".7" stop-color="#a78bfa" stop-opacity=".08"/><stop offset="1" stop-color="#00d9ff" stop-opacity="0"/></linearGradient>
+<path id="acp" d="M32 186 C42 186, 42 186, 52 186 C62 186, 62 186, 72 186 C82 186, 82 186, 92 186 C102 186, 102 186, 112 186 C122 186, 122 186, 132 186 C142 186, 142 186, 152 186 C162 186, 162 186, 172 186 C182 186, 182 186, 192 186 C202 186, 202 186, 212 186 C222 186, 222 186, 232 186 C242 186, 242 186, 252 186 C262 186, 262 186, 272 186 C282 186, 282 186, 292 186 C302 186, 302 186, 312 186 C322 186, 322 186, 332 186 C342 186, 342 186, 352 186 C362 186, 362 186, 372 186 C382 186, 382 186, 392 186 C402 186, 402 186, 412 186 C422 186, 422 186, 432 186 C442 186, 442 186, 452 186 C462 186, 462 186, 472 186 C482 186, 482 186, 492 186 C502 186, 502 186, 512 186 C522 186, 522 186, 532 186"/>
+<filter id="acgl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<text class="ttl" x="24" y="36">Contribution Activity Pulse</text>
+<text class="lbl" x="24" y="54">Last 26 weeks velocity · 0 contributions</text>
+<text class="cap" x="576" y="38" style="fill:#a78bfa">WEEKLY RHYTHM</text>
+<text class="lbl" x="576" y="54">Distribution by weekday</text>
+<line x1="554" y1="26" x2="554" y2="208" stroke="#ffffff" stroke-opacity=".08"/>
+<line x1="32" y1="157.5" x2="532" y2="157.5" stroke="#ffffff" stroke-opacity=".06" stroke-dasharray="3 5"/><line x1="32" y1="129" x2="532" y2="129" stroke="#ffffff" stroke-opacity=".06" stroke-dasharray="3 5"/><line x1="32" y1="100.5" x2="532" y2="100.5" stroke="#ffffff" stroke-opacity=".06" stroke-dasharray="3 5"/><line x1="32" y1="72" x2="532" y2="72" stroke="#ffffff" stroke-opacity=".06" stroke-dasharray="3 5"/>
+<line x1="32" y1="186" x2="532" y2="186" stroke="#ffffff" stroke-opacity=".14"/>
+<path d="M32 186 C42 186, 42 186, 52 186 C62 186, 62 186, 72 186 C82 186, 82 186, 92 186 C102 186, 102 186, 112 186 C122 186, 122 186, 132 186 C142 186, 142 186, 152 186 C162 186, 162 186, 172 186 C182 186, 182 186, 192 186 C202 186, 202 186, 212 186 C222 186, 222 186, 232 186 C242 186, 242 186, 252 186 C262 186, 262 186, 272 186 C282 186, 282 186, 292 186 C302 186, 302 186, 312 186 C322 186, 322 186, 332 186 C342 186, 342 186, 352 186 C362 186, 362 186, 372 186 C382 186, 382 186, 392 186 C402 186, 402 186, 412 186 C422 186, 422 186, 432 186 C442 186, 442 186, 452 186 C462 186, 462 186, 472 186 C482 186, 482 186, 492 186 C502 186, 502 186, 512 186 C522 186, 522 186, 532 186 L532 186 L32 186 Z" fill="url(#aca)"/>
+<path d="M32 186 C42 186, 42 186, 52 186 C62 186, 62 186, 72 186 C82 186, 82 186, 92 186 C102 186, 102 186, 112 186 C122 186, 122 186, 132 186 C142 186, 142 186, 152 186 C162 186, 162 186, 172 186 C182 186, 182 186, 192 186 C202 186, 202 186, 212 186 C222 186, 222 186, 232 186 C242 186, 242 186, 252 186 C262 186, 262 186, 272 186 C282 186, 282 186, 292 186 C302 186, 302 186, 312 186 C322 186, 322 186, 332 186 C342 186, 342 186, 352 186 C362 186, 362 186, 372 186 C382 186, 382 186, 392 186 C402 186, 402 186, 412 186 C422 186, 422 186, 432 186 C442 186, 442 186, 452 186 C462 186, 462 186, 472 186 C482 186, 482 186, 492 186 C502 186, 502 186, 512 186 C522 186, 522 186, 532 186" pathLength="1" fill="none" stroke="url(#acg)" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="1" style="--len:1;animation:draw 1.8s ease .15s both"/>
+
+<circle r="5" fill="#fff" filter="url(#acgl)"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#acp"/></animateMotion></circle>
+<text class="mono" x="32" y="204" font-size="10" style="fill:#64748b">06-07</text><text class="mono" x="282" y="204" text-anchor="middle" font-size="10" style="fill:#64748b">09-06</text><text class="mono" x="532" y="204" text-anchor="end" font-size="10" style="fill:#64748b">11-29</text>
+<g class="rise" style="animation-delay:0.15s">
+<rect x="576" y="82" width="18" height="96" rx="5" fill="#ffffff" fill-opacity=".05"/>
+<rect class="barY" x="576" y="172" width="18" height="6" rx="5" fill="#00d9ff" fill-opacity=".55" style="animation-delay:0.2s"/>
+<text class="mono" x="585" y="194" text-anchor="middle" font-size="11" font-weight="500" style="fill:#8b98b5">S</text>
+</g>
+<g class="rise" style="animation-delay:0.21s">
+<rect x="607" y="82" width="18" height="96" rx="5" fill="#ffffff" fill-opacity=".05"/>
+<rect class="barY" x="607" y="172" width="18" height="6" rx="5" fill="#00d9ff" fill-opacity=".55" style="animation-delay:0.26s"/>
+<text class="mono" x="616" y="194" text-anchor="middle" font-size="11" font-weight="500" style="fill:#8b98b5">M</text>
+</g>
+<g class="rise" style="animation-delay:0.27s">
+<rect x="638" y="82" width="18" height="96" rx="5" fill="#ffffff" fill-opacity=".05"/>
+<rect class="barY" x="638" y="172" width="18" height="6" rx="5" fill="#00d9ff" fill-opacity=".55" style="animation-delay:0.32s"/>
+<text class="mono" x="647" y="194" text-anchor="middle" font-size="11" font-weight="500" style="fill:#8b98b5">T</text>
+</g>
+<g class="rise" style="animation-delay:0.33s">
+<rect x="669" y="82" width="18" height="96" rx="5" fill="#ffffff" fill-opacity=".05"/>
+<rect class="barY" x="669" y="172" width="18" height="6" rx="5" fill="#00d9ff" fill-opacity=".55" style="animation-delay:0.38s"/>
+<text class="mono" x="678" y="194" text-anchor="middle" font-size="11" font-weight="500" style="fill:#8b98b5">W</text>
+</g>
+<g class="rise" style="animation-delay:0.39s">
+<rect x="700" y="82" width="18" height="96" rx="5" fill="#ffffff" fill-opacity=".05"/>
+<rect class="barY" x="700" y="172" width="18" height="6" rx="5" fill="#00d9ff" fill-opacity=".55" style="animation-delay:0.44s"/>
+<text class="mono" x="709" y="194" text-anchor="middle" font-size="11" font-weight="500" style="fill:#8b98b5">T</text>
+</g>
+<g class="rise" style="animation-delay:0.45s">
+<rect x="731" y="82" width="18" height="96" rx="5" fill="#ffffff" fill-opacity=".05"/>
+<rect class="barY" x="731" y="172" width="18" height="6" rx="5" fill="#00d9ff" fill-opacity=".55" style="animation-delay:0.5s"/>
+<text class="mono" x="740" y="194" text-anchor="middle" font-size="11" font-weight="500" style="fill:#8b98b5">F</text>
+</g>
+<g class="rise" style="animation-delay:0.51s">
+<rect x="762" y="82" width="18" height="96" rx="5" fill="#ffffff" fill-opacity=".05"/>
+<rect class="barY" x="762" y="172" width="18" height="6" rx="5" fill="#00d9ff" fill-opacity=".55" style="animation-delay:0.56s"/>
+<text class="mono" x="771" y="194" text-anchor="middle" font-size="11" font-weight="500" style="fill:#8b98b5">S</text>
+</g>
+
+
+<rect x="1" y="1" width="818" height="230" rx="16" fill="none" stroke="url(#acbd)" stroke-width="1.6"/>
+</svg>

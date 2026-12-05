@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="110" viewBox="0 0 820 110" role="img">
+<style>
+text{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;fill:#e6edf3}
+.mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Consolas,Menlo,monospace}
+.ttl{font-size:16px;font-weight:700}
+.lbl{font-size:12px;fill:#8b98b5}
+.cap{font-size:11px;font-weight:600;letter-spacing:1.4px;fill:#8b98b5}
+.tb{transform-box:fill-box;transform-origin:center}
+@keyframes pop{from{opacity:0;transform:scale(.72)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes drift1{0%,100%{transform:translate(0,0)}50%{transform:translate(46px,20px)}}
+@keyframes drift2{0%,100%{transform:translate(0,0)}50%{transform:translate(-40px,-16px)}}
+@keyframes twinkle{0%,100%{opacity:.14}50%{opacity:1}}
+@keyframes pulse{0%,100%{opacity:.45;transform:scale(.95)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes draw{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+@keyframes growX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes blink{50%{opacity:0}}
+@keyframes sweep{0%{transform:translateX(-160px)}50%,100%{transform:translateX(980px)}}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .6s cubic-bezier(.2,.9,.3,1.3) both}
+.rise{animation:rise .7s ease both}
+.bob{animation:bob 3.4s ease-in-out infinite}
+.d1{animation:drift1 14s ease-in-out infinite}
+.d2{animation:drift2 17s ease-in-out infinite}
+.live{transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-in-out infinite}
+.gx{transform-box:fill-box;transform-origin:left center;animation:growX 1s cubic-bezier(.22,1,.36,1) both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@keyframes qf0{0%,22.0%{opacity:1;transform:translateY(0)}25.0%,97%{opacity:0;transform:translateY(-6px)}100%{opacity:1;transform:translateY(0)}}.qt0{animation:qf0 24s ease-in-out infinite}@keyframes qf1{0%,25.0%{opacity:0;transform:translateY(6px)}28.0%,47.0%{opacity:1;transform:translateY(0)}50.0%,100%{opacity:0;transform:translateY(-6px)}}.qt1{animation:qf1 24s ease-in-out infinite}@keyframes qf2{0%,50.0%{opacity:0;transform:translateY(6px)}53.0%,72.0%{opacity:1;transform:translateY(0)}75.0%,100%{opacity:0;transform:translateY(-6px)}}.qt2{animation:qf2 24s ease-in-out infinite}@keyframes qf3{0%,75.0%{opacity:0;transform:translateY(6px)}78.0%,97.0%{opacity:1;transform:translateY(0)}100.0%,100%{opacity:0;transform:translateY(-6px)}}.qt3{animation:qf3 24s ease-in-out infinite}@keyframes qprog{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}.qp{transform-box:fill-box;transform-origin:left center;animation:qprog 6s linear infinite}</style>
+<defs>
+<linearGradient id="qtbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#090e1d"/><stop offset="1" stop-color="#141b3c"/></linearGradient>
+<linearGradient id="qtbd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00d9ff"/><stop offset=".5" stop-color="#7c3aed"/><stop offset="1" stop-color="#ff4d9d"/><animateTransform attributeName="gradientTransform" type="rotate" from="0 .5 .5" to="360 .5 .5" dur="8s" repeatCount="indefinite"/></linearGradient>
+<clipPath id="qtcl"><rect x="1" y="1" width="818" height="108" rx="16"/></clipPath>
+<filter id="qtbl" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="30"/></filter>
+</defs>
+<rect x="1" y="1" width="818" height="108" rx="16" fill="url(#qtbg)"/>
+
+<g clip-path="url(#qtcl)"><circle class="d1" cx="114.8" cy="19.8" r="57.2" fill="#00d9ff" opacity=".16" filter="url(#qtbl)"/><circle class="d2" cx="738" cy="96.8" r="61.6" fill="#ff4d9d" opacity=".14" filter="url(#qtbl)"/></g>
+
+<text class="cap" x="26" y="27" style="fill:#a78bfa">ENGINEERING PHILOSOPHY</text>
+<circle class="live" cx="792" cy="23" r="3.5" fill="#00d9ff"/>
+<g class="qt0">
+<text x="410" y="52" text-anchor="middle" font-size="15.5" font-weight="600" style="fill:#e6edf3">“Simplicity is prerequisite for reliability.”</text>
+<text class="mono" x="410" y="78" text-anchor="middle" font-size="12" style="fill:#00d9ff">— Edsger W. Dijkstra</text>
+</g>
+<g class="qt1">
+<text x="410" y="52" text-anchor="middle" font-size="15.5" font-weight="600" style="fill:#e6edf3">“First, solve the problem. Then, write the code.”</text>
+<text class="mono" x="410" y="78" text-anchor="middle" font-size="12" style="fill:#00d9ff">— John Johnson</text>
+</g>
+<g class="qt2">
+<text x="410" y="52" text-anchor="middle" font-size="15.5" font-weight="600" style="fill:#e6edf3">“Programs must be written for people to read, and only incidentally for machines.”</text>
+<text class="mono" x="410" y="78" text-anchor="middle" font-size="12" style="fill:#00d9ff">— Harold Abelson</text>
+</g>
+<g class="qt3">
+<text x="410" y="52" text-anchor="middle" font-size="15.5" font-weight="600" style="fill:#e6edf3">“Make it work, make it right, make it fast.”</text>
+<text class="mono" x="410" y="78" text-anchor="middle" font-size="12" style="fill:#00d9ff">— Kent Beck</text>
+</g>
+
+<rect x="26" y="98" width="768" height="2.5" rx="1.25" fill="#ffffff" fill-opacity=".08"/>
+<rect class="qp" x="26" y="98" width="768" height="2.5" rx="1.25" fill="url(#qtg)"/>
+<defs><linearGradient id="qtg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00d9ff"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#ff4d9d"/></linearGradient></defs>
+
+<rect x="1" y="1" width="818" height="108" rx="16" fill="none" stroke="url(#qtbd)" stroke-width="1.6"/>
+</svg>
