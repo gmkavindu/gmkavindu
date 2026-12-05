@@ -16,15 +16,15 @@
 
 </div>
 
-## 👋 About Me
+<h2><img src="assets/icon-about.svg" width="24" height="24" align="absmiddle" alt="" />&nbsp; About Me</h2>
 
-> Full Stack Developer from **Matara, Sri Lanka** crafting scalable web platforms, AI/ML pipelines, cloud-native architectures, and mobile experiences — powered by clean engineering and relentless curiosity.
+> Full Stack Developer and Undergraduate at **RUSL** (Sri Lanka) crafting scalable web platforms, AI/ML pipelines, cloud-native architectures, and mobile experiences — powered by clean engineering and relentless curiosity.
 
 <div align="center">
-  <img src="assets/about.svg" alt="About Kavindu Mihiran — Developer Profile & Live Telemetry" width="100%" />
+  <img src="assets/about.svg" alt="About Kavindu Mihiran" width="100%" />
 </div>
 
-## 🛠️ Tech Stack
+<h2><img src="assets/icon-stack.svg" width="24" height="24" align="absmiddle" alt="" />&nbsp; Tech Stack</h2>
 
 <div align="center">
   <img src="assets/marquee.svg" alt="Technologies I work with" width="100%" />
@@ -34,7 +34,7 @@
 
 <div align="center"><img src="assets/divider.svg" alt="" width="100%" /></div>
 
-## 📊 GitHub Analytics & Streak
+<h2><img src="assets/icon-stats.svg" width="24" height="24" align="absmiddle" alt="" />&nbsp; GitHub Analytics &amp; Streak</h2>
 
 <div align="center">
   <img src="assets/stats.svg" alt="GitHub stats" width="49%" />
@@ -43,25 +43,25 @@
   <img src="assets/streak.svg" alt="Contribution streak" width="100%" />
 </div>
 
-## 🏆 Achievements & Trophies
+<h2><img src="assets/icon-trophies.svg" width="24" height="24" align="absmiddle" alt="" />&nbsp; Achievements &amp; Trophies</h2>
 
 <div align="center">
   <img src="assets/trophies.svg" alt="GitHub achievements and trophies" width="100%" />
 </div>
 
-## 📈 Contribution Activity Pulse
+<h2><img src="assets/icon-activity.svg" width="24" height="24" align="absmiddle" alt="" />&nbsp; Contribution Activity Pulse</h2>
 
 <div align="center">
   <img src="assets/activity.svg" alt="Contribution activity pulse and weekly rhythm" width="100%" />
 </div>
 
-## 🏙️ Contribution City
+<h2><img src="assets/icon-city.svg" width="24" height="24" align="absmiddle" alt="" />&nbsp; Contribution City</h2>
 
 <div align="center">
   <img src="assets/city.svg" alt="3D contribution city" width="100%" />
 </div>
 
-## 🐍 Contribution Snake
+<h2><img src="assets/icon-snake.svg" width="24" height="24" align="absmiddle" alt="" />&nbsp; Contribution Snake</h2>
 
 <div align="center">
   <img src="assets/snake.svg" alt="Snake eating my contribution graph" width="100%" />
@@ -69,24 +69,13 @@
 
 <div align="center"><img src="assets/divider.svg" alt="" width="100%" /></div>
 
-## 🚀 Featured & Recent Projects
+<h2><img src="assets/icon-projects.svg" width="24" height="24" align="absmiddle" alt="" />&nbsp; Featured &amp; Recent Projects</h2>
 
 <div align="center">
   <img src="assets/projects.svg" alt="Featured and recent GitHub repositories" width="100%" />
 </div>
 
-<!--RECENT_REPOS:START-->
-| Project | About | Language | Stars | Last push |
-| :-- | :-- | :-- | --: | --: |
-| [**fintrack**](https://github.com/gmkavindu/fintrack) | PHP project | PHP | ⭐ 1 | 2026-03-22 |
-| [**PennyWise-Test**](https://github.com/gmkavindu/PennyWise-Test) | JavaScript project | JavaScript | ⭐ 0 | 2024-09-01 |
-| [**PennyWise**](https://github.com/gmkavindu/PennyWise) | Pennywise is a comprehensive financial management web app built with the MERN stack. Desi… | JavaScript | ⭐ 1 | 2024-08-31 |
-| [**Mobile-Price-Prediction**](https://github.com/gmkavindu/Mobile-Price-Prediction) | Jupyter Notebook project | Jupyter Notebook | ⭐ 0 | 2024-04-23 |
-| [**Predict-the-Sentiment-of-Tweets**](https://github.com/gmkavindu/Predict-the-Sentiment-of-Tweets) | Jupyter Notebook project | Jupyter Notebook | ⭐ 0 | 2024-04-23 |
-| [**instagram**](https://github.com/gmkavindu/instagram) | JavaScript project | JavaScript | ⭐ 1 | 2024-04-13 |
-<!--RECENT_REPOS:END-->
-
-## ⚡ Recent Activity
+<h2><img src="assets/icon-recent.svg" width="24" height="24" align="absmiddle" alt="" />&nbsp; Recent Activity</h2>
 
 <!--RECENT_ACTIVITY:START-->
 - 🛠️ Updated [fintrack](https://github.com/gmkavindu/fintrack) (PHP) <sub>· 2026-03-22</sub>

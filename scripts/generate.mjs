@@ -14,6 +14,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import {
+  TITLE_ICONS,
   calendarStats,
   renderAbout,
   renderActivity,
@@ -30,6 +31,7 @@ import {
   renderStack,
   renderStats,
   renderStreak,
+  renderTitleIcon,
   renderTrophies,
 } from './svg.mjs';
 
@@ -39,7 +41,9 @@ export const CONFIG = {
   name: 'Kavindu Mihiran',
   role: 'Full Stack Developer & AI Enthusiast',
   title: 'Full Stack Developer · AI & Cloud Enthusiast',
-  location: 'Matara, Sri Lanka',
+  badgeTag: 'Undergraduate @ RUSL',
+  education: 'Undergraduate · RUSL, Sri Lanka',
+  location: 'Sri Lanka',
   website: 'https://gmkavindu.tech',
   statusText: 'Open to Build & Collaborate',
   learning: 'System Design & DevOps',
@@ -316,32 +320,137 @@ function emptyCalendar(anchorIso) {
   return { totalContributions: 0, weeks };
 }
 
-async function fetchRestFallback(login, token) {
-  console.warn('Running public REST API fallback (contribution calendar requires GH_TOKEN in GitHub Actions).');
-  const u = await rest(`/users/${login}`, token);
-  const rawRepos = await rest(`/users/${login}/repos?per_page=100&sort=pushed`, token);
-  const ownRepos = rawRepos.filter((r) => !r.fork);
+const LEVEL_NAMES = ['NONE', 'FIRST_QUARTILE', 'SECOND_QUARTILE', 'THIRD_QUARTILE', 'FOURTH_QUARTILE'];
 
+function parseContributionHtml(html) {
+  const tipCounts = new Map();
+  for (const m of html.matchAll(/<tool-tip\b([^>]*)>([\s\S]*?)<\/tool-tip>/g)) {
+    const forMatch = m[1].match(/\bfor="([^"]+)"/);
+    if (!forMatch) continue;
+    const text = m[2].trim();
+    const nMatch = text.match(/^([\d,]+)\s+contribution/i);
+    tipCounts.set(forMatch[1], nMatch ? Number(nMatch[1].replace(/,/g, '')) : 0);
+  }
+
+  const dayItems = [];
+  for (const m of html.matchAll(/<td\b([^>]*)>/g)) {
+    const attrs = m[1];
+    const dateM = attrs.match(/\bdata-date="(\d{4}-\d{2}-\d{2})"/);
+    if (!dateM) continue;
+    const lvlM = attrs.match(/\bdata-level="(\d)"/);
+    const idM = attrs.match(/\bid="([^"]+)"/);
+    const lvl = lvlM ? Number(lvlM[1]) : 0;
+    const count = (idM && tipCounts.get(idM[1])) ?? (lvl > 0 ? lvl : 0);
+    const weekday = new Date(`${dateM[1]}T00:00:00Z`).getUTCDay();
+    dayItems.push({
+      date: dateM[1],
+      contributionCount: count,
+      contributionLevel: LEVEL_NAMES[lvl] || 'NONE',
+      weekday,
+    });
+  }
+
+  dayItems.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+  const weeks = [];
+  let curWeek = [];
+  for (const d of dayItems) {
+    if (d.weekday === 0 && curWeek.length) {
+      weeks.push({ contributionDays: curWeek });
+      curWeek = [];
+    }
+    curWeek.push(d);
+  }
+  if (curWeek.length) weeks.push({ contributionDays: curWeek });
+
+  const h2 = html.match(/([\d,]+)\s+contributions?\s+in\s+/i);
+  const sum = dayItems.reduce((s, d) => s + d.contributionCount, 0);
+  const total = h2 ? Number(h2[1].replace(/,/g, '')) : sum;
+  return { calendar: { totalContributions: total, weeks }, dayItems, total };
+}
+
+async function fetchPublicContributions(login, createdAt) {
+  const fetchPage = async (qs = '') => {
+    const res = await fetch(`https://github.com/users/${encodeURIComponent(login)}/contributions${qs}`, {
+      headers: { 'User-Agent': 'profile-readme-generator' },
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return parseContributionHtml(await res.text());
+  };
+
+  const recent = await fetchPage();
+  const startYear = new Date(createdAt || '2023-01-01').getUTCFullYear();
+  const endYear = new Date().getUTCFullYear();
+  const dayMap = new Map();
+  let totalContributions = 0;
+
+  const yearResults = await Promise.allSettled(
+    Array.from({ length: endYear - startYear + 1 }, (_, i) => {
+      const y = startYear + i;
+      return fetchPage(`?from=${y}-01-01&to=${y}-12-31`);
+    }),
+  );
+  for (const r of yearResults) {
+    if (r.status === 'fulfilled') {
+      totalContributions += r.value.total;
+      for (const d of r.value.dayItems) dayMap.set(d.date, d.contributionCount);
+    }
+  }
+  if (!dayMap.size) {
+    totalContributions = recent.total;
+    for (const d of recent.dayItems) dayMap.set(d.date, d.contributionCount);
+  }
+  const days = [...dayMap.entries()].sort(([a], [b]) => (a < b ? -1 : 1)).map(([date, count]) => ({ date, count }));
+  return { calendar: recent.calendar, days, totalContributions };
+}
+
+async function fetchRestFallback(login, token) {
+  console.warn('Running public REST API fallback (full GraphQL runs automatically in GitHub Actions).');
+  let u = null;
+  try {
+    u = await rest(`/users/${login}`, token);
+  } catch (err) {
+    console.warn('Could not fetch REST user profile:', err.message);
+  }
+
+  let rawRepos = [];
+  try {
+    rawRepos = await rest(`/users/${login}/repos?per_page=100&sort=pushed`, token);
+  } catch (err) {
+    console.warn('Could not fetch REST repos, trying search fallback:', err.message);
+    try {
+      const sr = await rest(`/search/repositories?q=user:${encodeURIComponent(login)}+fork:false&sort=updated&per_page=100`, token);
+      rawRepos = sr.items || [];
+    } catch (err2) {
+      console.warn('Could not fetch search repos:', err2.message);
+    }
+  }
+
+  const ownRepos = rawRepos.filter((r) => !r.fork);
   const repos = [];
   for (const r of ownRepos) {
     let edges = [];
-    try {
-      const langMap = await rest(`/repos/${login}/${r.name}/languages`, token);
-      edges = Object.entries(langMap)
-        .sort((a, b) => b[1] - a[1])
-        .slice(0, 12)
-        .map(([name, size]) => ({ size, node: { name, color: LANG_COLORS[name] || '#8b949e' } }));
-    } catch {
-      if (r.language) edges = [{ size: 1, node: { name: r.language, color: LANG_COLORS[r.language] || '#8b949e' } }];
+    if (token) {
+      try {
+        const langMap = await rest(`/repos/${login}/${r.name}/languages`, token);
+        edges = Object.entries(langMap)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 12)
+          .map(([name, size]) => ({ size, node: { name, color: LANG_COLORS[name] || '#8b949e' } }));
+      } catch {
+        if (r.language) edges = [{ size: Math.max(1, r.size || 1), node: { name: r.language, color: LANG_COLORS[r.language] || '#8b949e' } }];
+      }
+    } else if (r.language) {
+      edges = [{ size: Math.max(1, r.size || 1), node: { name: r.language, color: LANG_COLORS[r.language] || '#8b949e' } }];
     }
     repos.push({
       name: r.name,
       description: r.description,
       url: r.html_url,
-      stargazerCount: r.stargazers_count,
-      forkCount: r.forks_count,
-      isArchived: r.archived,
-      pushedAt: r.pushed_at,
+      stargazerCount: r.stargazers_count ?? 0,
+      forkCount: r.forks_count ?? 0,
+      isArchived: Boolean(r.archived),
+      pushedAt: r.pushed_at || r.updated_at || '2024-01-01T00:00:00Z',
       isPinned: false,
       primaryLanguage: r.language ? { name: r.language, color: LANG_COLORS[r.language] || '#8b949e' } : null,
       languages: { edges },
@@ -355,28 +464,57 @@ async function fetchRestFallback(login, token) {
     console.warn('Could not fetch REST events:', err.message);
   }
 
-  const avatar = await fetchAvatarDataUri(u.avatar_url);
-  const anchor = repos[0]?.pushedAt || u.updated_at || u.created_at;
-  const calendar = emptyCalendar(anchor);
-  const days = calendar.weeks.flatMap((w) => w.contributionDays.map((d) => ({ date: d.date, count: d.contributionCount })));
+  let commits = 0;
+  let prs = 0;
+  let issues = 0;
+  try {
+    const [cRes, prRes, issRes] = await Promise.all([
+      rest(`/search/commits?q=author:${encodeURIComponent(login)}`, token),
+      rest(`/search/issues?q=author:${encodeURIComponent(login)}+type:pr`, token),
+      rest(`/search/issues?q=author:${encodeURIComponent(login)}+type:issue`, token),
+    ]);
+    commits = cRes.total_count ?? 0;
+    prs = prRes.total_count ?? 0;
+    issues = issRes.total_count ?? 0;
+  } catch (err) {
+    console.warn('Could not fetch search counts:', err.message);
+  }
+
+  const avatarUrl = u?.avatar_url || `https://avatars.githubusercontent.com/${encodeURIComponent(login)}`;
+  const createdAt = u?.created_at || '2023-06-22T20:49:44Z';
+  const avatar = await fetchAvatarDataUri(avatarUrl);
+  let calendar;
+  let days;
+  let totalContributions = 0;
+  try {
+    const contrib = await fetchPublicContributions(login, createdAt);
+    calendar = contrib.calendar;
+    days = contrib.days;
+    totalContributions = contrib.totalContributions;
+  } catch (err) {
+    console.warn('Could not fetch public contributions calendar:', err.message);
+    const anchor = repos[0]?.pushedAt || u?.updated_at || createdAt;
+    calendar = emptyCalendar(anchor);
+    days = calendar.weeks.flatMap((w) => w.contributionDays.map((d) => ({ date: d.date, count: d.contributionCount })));
+  }
 
   return {
     avatar,
-    login: u.login,
-    name: u.name,
-    location: u.location,
-    bio: u.bio,
-    websiteUrl: u.blog,
-    twitterUsername: u.twitter_username,
-    createdAt: u.created_at,
-    followers: u.followers,
-    following: u.following,
-    prs: 0,
-    issues: 0,
+    login: u?.login || login,
+    name: u?.name || CONFIG.name,
+    location: CONFIG.location,
+    bio: u?.bio || '',
+    websiteUrl: u?.blog || CONFIG.website,
+    twitterUsername: u?.twitter_username || login,
+    createdAt,
+    followers: u?.followers ?? 0,
+    following: u?.following ?? 0,
+    prs,
+    issues,
     contributedTo: 0,
     repos,
-    commits: 0,
-    totalContributions: 0,
+    commits,
+    totalContributions,
     days,
     calendar,
     contributionsCollection: null,
@@ -562,10 +700,7 @@ export function renderRecentActivity(d, limit) {
 
 export function replaceBlock(src, name, content) {
   const re = new RegExp(`(<!--${name}:START-->)[\\s\\S]*?(<!--${name}:END-->)`);
-  if (!re.test(src)) {
-    console.warn(`README is missing the <!--${name}:START--> / <!--${name}:END--> markers; skipped.`);
-    return src;
-  }
+  if (!re.test(src)) return src;
   return src.replace(re, (_, a, b) => `${a}\n${content}\n${b}`);
 }
 
@@ -598,7 +733,7 @@ export function buildOutputs(d, readme) {
       avatar: d.avatar,
       initials,
       login: d.login,
-      location: d.location || CONFIG.location,
+      location: CONFIG.badgeTag,
     }),
     'assets/footer.svg': renderFooter(CONFIG.footer),
     'assets/divider.svg': renderDivider(),
@@ -619,6 +754,7 @@ export function buildOutputs(d, readme) {
     'assets/quote.svg': renderQuote(),
   };
   for (const s of CONFIG.socials) files[`assets/social-${s.id}.svg`] = renderSocial(s);
+  for (const k of Object.keys(TITLE_ICONS)) files[`assets/icon-${k}.svg`] = renderTitleIcon(k);
 
   let md = readme;
   md = replaceBlock(md, 'RECENT_REPOS', renderRecentRepos(recent, CONFIG.recentRepoCount));

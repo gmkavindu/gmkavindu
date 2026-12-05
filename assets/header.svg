@@ -74,9 +74,9 @@ text{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-
 
 <!-- Top identity chip -->
 <g class="rise">
-  <rect x="60" y="28" width="269" height="28" rx="14" fill="#0d132b" fill-opacity=".85" stroke="#00d9ff" stroke-opacity=".4"/>
+  <rect x="60" y="28" width="291" height="28" rx="14" fill="#0d132b" fill-opacity=".85" stroke="#00d9ff" stroke-opacity=".4"/>
   <circle class="live" cx="76" cy="42" r="4" fill="#34d399"/>
-  <text class="mono" x="88" y="46" font-size="11.5" font-weight="600" style="fill:#cbd5e1">@gmkavindu  ·  Matara, Sri Lanka</text>
+  <text class="mono" x="88" y="46" font-size="11.5" font-weight="600" style="fill:#cbd5e1">@gmkavindu  ·  Undergraduate @ RUSL</text>
 </g>
 
 <text x="60" y="124" font-size="56" font-weight="800" letter-spacing="-1" style="fill:url(#nm)">Kavindu Mihiran</text>

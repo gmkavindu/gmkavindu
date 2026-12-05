@@ -53,7 +53,7 @@ const shade = (h, k) =>
     .join('');
 
 const PALETTE = ['#00d9ff', '#a78bfa', '#34d399', '#fbbf24', '#fb7185', '#38bdf8', '#f472b6'];
-const LEVEL_COLORS = ['#1b2338', '#0e7490', '#06b6d4', '#a855f7', '#ff4d9d'];
+const LEVEL_COLORS = ['#243152', '#0e7490', '#06b6d4', '#a855f7', '#ff4d9d'];
 const LEVELS = { NONE: 0, FIRST_QUARTILE: 1, SECOND_QUARTILE: 2, THIRD_QUARTILE: 3, FOURTH_QUARTILE: 4 };
 
 /* ───────────────────────────── SHARED CSS + SHELL ───────────────────────────── */
@@ -274,9 +274,9 @@ ${statusChip}
 
 /* ───────────────────────────── FOOTER / DIVIDER / SOCIAL ───────────────────────────── */
 
-export function renderFooter(text, subtext = 'Pure SVG · Zero 3rd-Party Dependencies · Auto-Updated via GitHub Actions') {
+export function renderFooter(text) {
   const W = 1000;
-  const H = 158;
+  const H = 150;
   const r = rng(9);
   let bubbles = '';
   for (let i = 0; i < 18; i++) {
@@ -285,7 +285,7 @@ export function renderFooter(text, subtext = 'Pure SVG · Zero 3rd-Party Depende
     bubbles += `<circle cx="${f(r() * W, 0)}" cy="${H}" r="${f(2 + r() * 4)}" fill="${c}" fill-opacity=".45" style="animation:floatUp ${f(dur)}s linear ${f(-r() * dur)}s infinite"/>`;
   }
   const css = `
-@keyframes floatUp{0%{transform:translateY(0);opacity:0}15%{opacity:.75}100%{transform:translateY(-130px);opacity:0}}
+@keyframes floatUp{0%{transform:translateY(0);opacity:0}15%{opacity:.75}100%{transform:translateY(-120px);opacity:0}}
 @keyframes drift{to{transform:translateX(-250px)}}
 .w1{animation:drift 8s linear infinite}.w2{animation:drift 13s linear infinite}.w3{animation:drift 20s linear infinite}
 @keyframes glowt{0%,100%{opacity:.85}50%{opacity:1}}.ft{animation:glowt 3s ease-in-out infinite}`;
@@ -297,13 +297,12 @@ export function renderFooter(text, subtext = 'Pure SVG · Zero 3rd-Party Depende
 </defs>
 <g clip-path="url(#fc)">
 <rect width="${W}" height="${H}" fill="#0a0f1f"/>
-<path class="w3" d="${wavePath(94, 36, H)}" fill="url(#fg)" fill-opacity=".34"/>
-<path class="w2" d="${wavePath(108, 28, H)}" fill="url(#fg)" fill-opacity=".48"/>
-<path class="w1" d="${wavePath(124, 22, H)}" fill="url(#fg)" fill-opacity=".78"/>
+<path class="w3" d="${wavePath(88, 36, H)}" fill="url(#fg)" fill-opacity=".34"/>
+<path class="w2" d="${wavePath(102, 28, H)}" fill="url(#fg)" fill-opacity=".48"/>
+<path class="w1" d="${wavePath(118, 22, H)}" fill="url(#fg)" fill-opacity=".78"/>
 ${bubbles}
 </g>
-<text class="ft" x="${W / 2}" y="44" text-anchor="middle" font-size="20" font-weight="700" style="fill:#e6edf3">${esc(text)}</text>
-<text class="mono" x="${W / 2}" y="68" text-anchor="middle" font-size="11.5" style="fill:#94a3b8">${esc(subtext)}</text>
+<text class="ft" x="${W / 2}" y="52" text-anchor="middle" font-size="20" font-weight="700" style="fill:#e6edf3">${esc(text)}</text>
 </svg>
 `;
 }
@@ -369,7 +368,7 @@ ${iconMarkup}
 export function renderAbout(d, config, stats) {
   const W = 820;
   const H = 278;
-  const location = d.location || config.location || 'Sri Lanka';
+  const education = config.education || 'Undergraduate · RUSL, Sri Lanka';
   const website = (d.websiteUrl || config.website || 'gmkavindu.tech').replace(/^https?:\/\//, '').replace(/\/$/, '');
   const primaryLang = stats.topLang || 'TypeScript';
   const joined = fmtMonthYear(d.createdAt || '2023-06-22');
@@ -378,7 +377,7 @@ export function renderAbout(d, config, stats) {
     ['01', 'const', 'developer', '#a78bfa', '#00d9ff'],
     ['02', '  name:', `"${clipText(config.name || d.name || d.login, 38)}",`, '#8b98b5', '#34d399'],
     ['03', '  role:', `"${clipText(config.role || 'Full Stack Developer', 38)}",`, '#8b98b5', '#34d399'],
-    ['04', '  location:', `"${clipText(location, 36)}",`, '#8b98b5', '#fbbf24'],
+    ['04', '  education:', `"${clipText(education, 36)}",`, '#8b98b5', '#fbbf24'],
     ['05', '  website:', `"${clipText(website, 36)}",`, '#8b98b5', '#38bdf8'],
     ['06', '  focus:', '["Web", "AI/ML", "Cloud", "Mobile"],', '#8b98b5', '#f472b6'],
     ['07', '  learning:', `"${clipText(config.learning || 'System Design & DevOps', 36)}",`, '#8b98b5', '#34d399'],
@@ -492,9 +491,62 @@ ${cards}
 
 /* ───────────────────────────── TECH STACK ───────────────────────────── */
 
-const pillW = (t) => Math.round(t.length * 7.5 + 36);
-const pillSvg = (x, y, w, t, c) =>
-  `<rect x="${x}" y="${y}" width="${w}" height="28" rx="14" fill="${c}" fill-opacity=".12" stroke="${c}" stroke-opacity=".55"/><circle cx="${x + 14}" cy="${y + 14}" r="3.2" fill="${c}"/><text x="${x + 24}" y="${y + 18.5}" font-size="12.5" font-weight="500">${esc(t)}</text>`;
+const TECH_LOGOS = {
+  Python: '<path d="M8 1.5c-2.8 0-2.6 1.2-2.6 1.2v1.3h2.7v.6H4.3S2 4.3 2 7.2c0 2.9 1.9 2.8 1.9 2.8h1.2V8.6s-.1-1.9 1.8-1.9h3c1.6 0 1.6-1.5 1.6-1.5V2.9s.3-1.4-3.5-1.4zm-1.4.9a.55.55 0 1 1 0 1.1.55.55 0 0 1 0-1.1z" fill="#3776AB"/><path d="M8 14.5c2.8 0 2.6-1.2 2.6-1.2V12H7.9v-.6h3.8s2.3.3 2.3-2.6c0-2.9-1.9-2.8-1.9-2.8h-1.2v1.4s.1 1.9-1.8 1.9h-3C4.5 9.3 4.5 10.8 4.5 10.8v2.3s-.3 1.4 3.5 1.4zm1.4-.9a.55.55 0 1 1 0-1.1.55.55 0 0 1 0 1.1z" fill="#FFD43B"/>',
+  JavaScript: '<rect x="1.5" y="1.5" width="13" height="13" rx="2.5" fill="#F7DF1E"/><text x="8.8" y="12.2" text-anchor="middle" font-size="7.2" font-weight="900" style="fill:#111827">JS</text>',
+  TypeScript: '<rect x="1.5" y="1.5" width="13" height="13" rx="2.5" fill="#3178C6"/><text x="8.6" y="12.2" text-anchor="middle" font-size="7.2" font-weight="900" style="fill:#ffffff">TS</text>',
+  Java: '<path d="M5 10.8c2.6.8 6 .4 5.5-.8M4.5 12.6c3.2 1 7 .6 6.8-.6M3.8 14c3.6.7 7.8.4 8.5-.4" fill="none" stroke="#5382A1" stroke-width="1.2" stroke-linecap="round"/><path d="M8.4 8.6c-.8-.9.8-1.8.2-3M6.6 8.4c-.7-1 .9-1.9.1-3.3M10.4 7.8c1-.2 1.8.3 1.6 1.1-.2.7-1.1 1-1.7.9" fill="none" stroke="#ED8B00" stroke-width="1.3" stroke-linecap="round"/>',
+  'C++': '<polygon points="8,1.3 13.8,4.6 13.8,11.4 8,14.7 2.2,11.4 2.2,4.6" fill="#00599C"/><text x="8" y="10.4" text-anchor="middle" font-size="6.4" font-weight="800" style="fill:#fff">C++</text>',
+  C: '<polygon points="8,1.3 13.8,4.6 13.8,11.4 8,14.7 2.2,11.4 2.2,4.6" fill="#00599C"/><text x="8" y="10.8" text-anchor="middle" font-size="8" font-weight="800" style="fill:#fff">C</text>',
+  PHP: '<ellipse cx="8" cy="8" rx="6.8" ry="4.5" fill="#777BB4"/><text x="8" y="10" text-anchor="middle" font-size="5.6" font-weight="800" font-style="italic" style="fill:#fff">php</text>',
+  React: '<circle cx="8" cy="8" r="1.4" fill="#61DAFB"/><ellipse cx="8" cy="8" rx="6.2" ry="2.4" fill="none" stroke="#61DAFB" stroke-width="1.1"/><ellipse cx="8" cy="8" rx="6.2" ry="2.4" fill="none" stroke="#61DAFB" stroke-width="1.1" transform="rotate(60 8 8)"/><ellipse cx="8" cy="8" rx="6.2" ry="2.4" fill="none" stroke="#61DAFB" stroke-width="1.1" transform="rotate(120 8 8)"/>',
+  Angular: '<polygon points="8,1.4 13.8,3.4 12.8,11.2 8,14.6 3.2,11.2 2.2,3.4" fill="#DD0031"/><path d="M8 3.6L4.6 11.4h1.4l.7-1.7h2.6l.7 1.7h1.4zm0 2.5l.9 2.3H7.1z" fill="#fff"/>',
+  'Vue.js': '<polygon points="1.8,2.8 4.4,2.8 8,9.2 11.6,2.8 14.2,2.8 8,13.6" fill="#41B883"/><polygon points="4.4,2.8 6.4,2.8 8,5.8 9.6,2.8 11.6,2.8 8,9.2" fill="#35495E"/>',
+  'React Native': '<circle cx="8" cy="8" r="1.3" fill="#38BDF8"/><ellipse cx="8" cy="8" rx="6" ry="2.3" fill="none" stroke="#38BDF8" stroke-width="1.1"/><ellipse cx="8" cy="8" rx="6" ry="2.3" fill="none" stroke="#38BDF8" stroke-width="1.1" transform="rotate(60 8 8)"/><ellipse cx="8" cy="8" rx="6" ry="2.3" fill="none" stroke="#a78bfa" stroke-width="1.1" transform="rotate(120 8 8)"/>',
+  'Tailwind CSS': '<path d="M4.8 6.2c.5-2 1.8-3 3.7-3 2.5 0 2.8 1.9 4 2.2.8.2 1.5-.1 2.1-.9-.5 2-1.8 3-3.7 3-2.5 0-2.8-1.9-4-2.2-.8-.2-1.5.1-2.1.9zM1.4 10.3c.5-2 1.8-3 3.7-3 2.5 0 2.8 1.9 4 2.2.8.2 1.5-.1 2.1-.9-.5 2-1.8 3-3.7 3-2.5 0-2.8-1.9-4-2.2-.8-.2-1.5.1-2.1.9z" fill="#38BDF8"/>',
+  Bootstrap: '<rect x="1.8" y="2.2" width="12.4" height="11.6" rx="2.6" fill="#7952B3"/><text x="8" y="11.6" text-anchor="middle" font-size="9" font-weight="800" style="fill:#fff">B</text>',
+  HTML5: '<polygon points="2.5,2 13.5,2 12.5,12.4 8,14 3.5,12.4" fill="#E34F26"/><path d="M10.8 4.4H5.4l.2 2.4h4.8l-.3 3.4-2.1.6-2.1-.6-.1-1.3h1.3l.1.6.8.2.9-.2.1-1.3H4.6L4.2 3.2h6.8z" fill="#fff"/>',
+  CSS3: '<polygon points="2.5,2 13.5,2 12.5,12.4 8,14 3.5,12.4" fill="#1572B6"/><path d="M4.8 4.2h6.4l-.2 1.3H8.1l2.8 1.1-.3 3.6-2.6.8-2.6-.8-.2-1.4h1.3l.1.7 1.4.4 1.4-.4.1-1.5H5.2l.1-1.2h3.1l.1-.8H4.6z" fill="#fff"/>',
+  'Node.js': '<polygon points="8,1.4 13.6,4.7 13.6,11.3 8,14.6 2.4,11.3 2.4,4.7" fill="#5FA04E"/><path d="M6.4 6.2v3.8c0 .8-.5 1.2-1.2 1.2M9.6 6.2c-.8 0-1.3.4-1.3 1s.5.9 1.3 1.1c.8.2 1.3.5 1.3 1.2s-.5 1.1-1.4 1.1c-.8 0-1.3-.3-1.5-.8" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/>',
+  Express: '<rect x="1.6" y="2.8" width="12.8" height="10.4" rx="2.5" fill="#1e293b" stroke="#94a3b8" stroke-width=".9"/><text class="mono" x="8" y="10.6" text-anchor="middle" font-size="6.8" font-weight="700" style="fill:#f8fafc">ex</text>',
+  Django: '<rect x="1.8" y="1.8" width="12.4" height="12.4" rx="2.5" fill="#092E20" stroke="#44B78B" stroke-width=".9"/><text x="8" y="11" text-anchor="middle" font-size="7.6" font-weight="800" style="fill:#44B78B">dj</text>',
+  Spring: '<path d="M13 3c-2.5 0-6.5 1-8.5 3.6C2.5 9.2 3 12 3 12s3.5.5 6.8-1.5C12.8 8.6 13.5 5 13 3z" fill="#6DB33F"/><path d="M3.2 12.2c2.2-1.8 4.8-3.6 7.5-5.6" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/>',
+  '.NET': '<rect x="1.4" y="2.6" width="13.2" height="10.8" rx="2.5" fill="#512BD4"/><text x="8" y="10.3" text-anchor="middle" font-size="5.3" font-weight="800" style="fill:#fff">.NET</text>',
+  MongoDB: '<path d="M8 1.5c1.8 2.2 3.2 4.3 3.2 6.8 0 2.3-1.4 4-3.2 5-1.8-1-3.2-2.7-3.2-5C4.8 5.8 6.2 3.7 8 1.5z" fill="#47A248"/><line x1="8" y1="5" x2="8" y2="14.5" stroke="#A5D6A7" stroke-width="1.1" stroke-linecap="round"/>',
+  PostgreSQL: '<path d="M4.2 5.4c0-2.1 1.7-3.4 3.8-3.4s3.8 1.3 3.8 3.4c0 2-.8 3.6-2 4.5v2.7c0 .8-.7 1.3-1.4 1.3-.5 0-.9-.3-1.1-.8l-.3-1.4c-.6-.1-1.3-.5-1.8-1.1-.7-.9-1-2.5-1-5.2z" fill="#336791" stroke="#93C5FD" stroke-width=".8"/><circle cx="6.8" cy="5.2" r=".7" fill="#fff"/><circle cx="9.2" cy="5.2" r=".7" fill="#fff"/>',
+  MySQL: '<path d="M2.6 10.4c1.2-3.2 3.2-5.4 6.2-6 1.8-.3 3.2.5 4.2 1.8-.6.4-1.4.4-2.1.2.8.8 1.5 2 1.7 3.2-1.1-.4-2.1-.6-3.1-.4-1.8.4-3.4 1.8-4.5 3.4-.9-.6-1.7-1.3-2.4-2.2z" fill="#00758F"/><path d="M3 11.4c1.8 1.5 4.6 1.8 8.2.8" fill="none" stroke="#F29111" stroke-width="1.4" stroke-linecap="round"/>',
+  MariaDB: '<path d="M2.4 10.6c1.5-2.6 3.5-4.4 6-4.8 1.6-.3 3 .3 4.2 1.4l.8-.6-.4 2.4c-1.1.9-2.8 1.1-4.2 1.2-2.2.2-4.1 1.2-5.4 2.2-.5-.6-.8-1.2-1-1.8z" fill="#C0765A"/><path d="M2.2 12.2c3-1.3 7.5-1.3 11.2.4" fill="none" stroke="#38BDF8" stroke-width="1.3" stroke-linecap="round"/>',
+  SQLite: '<ellipse cx="8" cy="4.2" rx="5.2" ry="1.8" fill="#60A5FA"/><path d="M2.8 4.2v7.4c0 1 2.3 1.8 5.2 1.8s5.2-.8 5.2-1.8V4.2" fill="#0F80CC" fill-opacity=".85" stroke="#93C5FD" stroke-width=".8"/><path d="M2.8 7.8c0 1 2.3 1.8 5.2 1.8s5.2-.8 5.2-1.8" fill="none" stroke="#93C5FD" stroke-width=".8"/>',
+  Firebase: '<path d="M4.2 12.4L5.6 2.8l2.5 3.4L11.2 2l.6 10.4L8 14.5z" fill="#FFA000"/><path d="M4.2 12.4l5.4-6.2 2.2 6.2L8 14.5z" fill="#FFCA28"/>',
+  AWS: '<path d="M3.2 10.6c2.6 1.9 6.8 1.9 9.6 0M11.6 9.8l1.6.4-.4 1.6" fill="none" stroke="#FF9900" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><text x="8" y="8.2" text-anchor="middle" font-size="6.4" font-weight="800" style="fill:#f8fafc">AWS</text>',
+  Azure: '<polygon points="7.5,2.2 2.2,13 5.8,13 8.8,6.2" fill="#0089D6"/><polygon points="8.6,4.8 13.8,13 6.6,13 9.2,9.8" fill="#38BDF8"/>',
+  GCP: '<path d="M10.8 6.4A3.4 3.4 0 0 0 4.5 5.6 2.7 2.7 0 0 0 2 8.3a2.7 2.7 0 0 0 2.7 2.7h6.6a2.3 2.3 0 0 0 2.3-2.3 2.3 2.3 0 0 0-2.8-2.3z" fill="none" stroke="#4285F4" stroke-width="1.5"/><path d="M4.5 5.6A3.4 3.4 0 0 1 10.5 5" fill="none" stroke="#EA4335" stroke-width="1.5" stroke-linecap="round"/><path d="M2 8.3a2.7 2.7 0 0 0 2.7 2.7" fill="none" stroke="#FBBC05" stroke-width="1.5" stroke-linecap="round"/><path d="M5 11h6" fill="none" stroke="#34A853" stroke-width="1.5" stroke-linecap="round"/>',
+  Docker: '<rect x="5" y="4.2" width="1.9" height="1.7" fill="#2496ED"/><rect x="7.3" y="4.2" width="1.9" height="1.7" fill="#2496ED"/><rect x="2.7" y="6.2" width="1.9" height="1.7" fill="#2496ED"/><rect x="5" y="6.2" width="1.9" height="1.7" fill="#2496ED"/><rect x="7.3" y="6.2" width="1.9" height="1.7" fill="#2496ED"/><rect x="9.6" y="6.2" width="1.9" height="1.7" fill="#2496ED"/><path d="M1.8 8.6h10.8c.5-.8 1.2-1.1 2-.9-.1 1-.6 1.7-1.3 2.1-.9 2-2.9 3.1-6 3.1-3.4 0-5.5-1.6-5.5-4.3z" fill="#2496ED"/>',
+  Nginx: '<polygon points="8,1.3 13.8,4.6 13.8,11.4 8,14.7 2.2,11.4 2.2,4.6" fill="#009639"/><path d="M5.4 11.2V4.8l5.2 6.4V4.8" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',
+  Heroku: '<rect x="2.4" y="1.6" width="11.2" height="12.8" rx="2" fill="#6762A6"/><path d="M5.4 11.8V4.2M10.6 11.8V8.4c0-1-1-1.5-2.6-1.5s-2.6.5-2.6 1.2" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><circle cx="10.4" cy="4.6" r="1" fill="#fff"/>',
+  TensorFlow: '<polygon points="8,1.8 13.4,4.8 13.4,7.4 9.4,5.2 9.4,7.8 11.8,9.1 11.8,11.2 9.4,10 9.4,14.2 7.4,13.1 7.4,5.2 2.6,7.8 2.6,4.8" fill="#FF6F00"/>',
+  PyTorch: '<path d="M10.6 3.5l1.2 1.2a4.6 4.6 0 1 1-6.5 0L8 2" fill="none" stroke="#EE4C2C" stroke-width="1.8" stroke-linecap="round"/><circle cx="10.7" cy="4.4" r="1.2" fill="#EE4C2C"/>',
+  'scikit-learn': '<circle cx="6.2" cy="8.4" r="4" fill="#3499CD" fill-opacity=".85"/><circle cx="10.2" cy="7.4" r="3.6" fill="#F7931E" fill-opacity=".85"/><text x="8" y="9.8" text-anchor="middle" font-size="5.6" font-weight="800" style="fill:#fff">sk</text>',
+  Pandas: '<rect x="4" y="2.2" width="1.8" height="4.8" rx=".4" fill="#e2e8f0"/><rect x="4" y="8" width="1.8" height="1.5" rx=".3" fill="#FFCA00"/><rect x="4" y="10.4" width="1.8" height="3.6" rx=".4" fill="#e2e8f0"/><rect x="7.2" y="2.2" width="1.8" height="11.8" rx=".4" fill="#e2e8f0"/><rect x="10.4" y="2.2" width="1.8" height="3.6" rx=".4" fill="#e2e8f0"/><rect x="10.4" y="6.8" width="1.8" height="1.5" rx=".3" fill="#E70488"/><rect x="10.4" y="9.2" width="1.8" height="4.8" rx=".4" fill="#e2e8f0"/>',
+  NumPy: '<polygon points="8,1.8 13.4,4.8 8,7.8 2.6,4.8" fill="#4DABCF"/><polygon points="2.6,4.8 8,7.8 8,14.2 2.6,11.2" fill="#4D77CF"/><polygon points="13.4,4.8 8,7.8 8,14.2 13.4,11.2" fill="#32559E"/>',
+  OpenCV: '<path d="M8 2.2a2.6 2.6 0 1 0 2.2 4" fill="none" stroke="#FF3E3E" stroke-width="2" stroke-linecap="round"/><path d="M4.2 8.2a2.6 2.6 0 1 0 2.2 4" fill="none" stroke="#00E676" stroke-width="2" stroke-linecap="round"/><path d="M11.8 8.2a2.6 2.6 0 1 0 2.2 4" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>',
+  Git: '<rect x="3.5" y="3.5" width="9" height="9" rx="1.8" fill="#F05032" transform="rotate(45 8 8)"/><path d="M8 4.4v7.2M8 7l2.5 2.5" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/><circle cx="8" cy="6.8" r="1.2" fill="#fff"/><circle cx="8" cy="11.2" r="1.2" fill="#fff"/><circle cx="10.5" cy="9.5" r="1.2" fill="#fff"/>',
+  Linux: '<ellipse cx="8" cy="9.2" rx="4.2" ry="5" fill="#1e293b" stroke="#94a3b8" stroke-width=".8"/><ellipse cx="8" cy="10" rx="2.7" ry="3.4" fill="#f8fafc"/><circle cx="6.7" cy="5.6" r=".8" fill="#f8fafc"/><circle cx="9.3" cy="5.6" r=".8" fill="#f8fafc"/><polygon points="6.6,7 9.4,7 8,8.5" fill="#FCC624"/><ellipse cx="5.4" cy="13.6" rx="1.7" ry=".9" fill="#FCC624"/><ellipse cx="10.6" cy="13.6" rx="1.7" ry=".9" fill="#FCC624"/>',
+  Bash: '<rect x="1.8" y="2.4" width="12.4" height="11.2" rx="2.2" fill="#1e293b" stroke="#4EAA25" stroke-width="1.1"/><path d="M4.5 6.2L7 8 4.5 9.8M8 10h3.5" fill="none" stroke="#4EAA25" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>',
+  Figma: '<path d="M5.8 2h2.2v4H5.8a2 2 0 0 1 0-4z" fill="#F24E1E"/><path d="M8 2h2.2a2 2 0 0 1 0 4H8V2z" fill="#FF7262"/><path d="M5.8 6h2.2v4H5.8a2 2 0 0 1 0-4z" fill="#A259FF"/><circle cx="10" cy="8" r="2" fill="#1ABCFE"/><path d="M5.8 10h2.2v2a2 2 0 1 1-2.2-2z" fill="#0ACF83"/>',
+  Postman: '<circle cx="8" cy="8" r="6.4" fill="#FF6C37"/><path d="M5.4 10.6L10.6 5.4M8.2 4.8l2.8.6.6 2.8" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>',
+  Jest: '<path d="M3.2 4.2l2.6-1.8 2.2 2.4 2.2-2.4 2.6 1.8-1.6 6.2c-.5 2-2 3.2-3.2 3.2s-2.7-1.2-3.2-3.2z" fill="#C21325"/><circle cx="3.2" cy="4.2" r="1.1" fill="#FB7185"/><circle cx="8" cy="4.4" r="1.1" fill="#FB7185"/><circle cx="12.8" cy="4.2" r="1.1" fill="#FB7185"/>',
+  Arduino: '<rect x="1.5" y="4.5" width="13" height="7" rx="3.5" fill="none" stroke="#00979D" stroke-width="1.5"/><path d="M4 8h2.4M9.6 8H12M10.8 6.8v2.4" stroke="#00D9FF" stroke-width="1.2" stroke-linecap="round"/>',
+  Photoshop: '<rect x="1.8" y="1.8" width="12.4" height="12.4" rx="2.4" fill="#001E36" stroke="#31A8FF" stroke-width="1.2"/><text x="8" y="11" text-anchor="middle" font-size="7.4" font-weight="800" style="fill:#31A8FF">Ps</text>',
+};
+
+const pillW = (t) => Math.round(t.length * 7.4 + 42);
+const pillSvg = (x, y, w, t, c) => {
+  const logo = TECH_LOGOS[t]
+    ? `<g transform="translate(${x + 8} ${y + 6})">${TECH_LOGOS[t]}</g>`
+    : `<circle cx="${x + 15}" cy="${y + 14}" r="3.5" fill="${c}"/>`;
+  return `<rect x="${x}" y="${y}" width="${w}" height="28" rx="14" fill="${c}" fill-opacity=".12" stroke="${c}" stroke-opacity=".55"/>${logo}<text x="${x + 29}" y="${y + 18.5}" font-size="12.5" font-weight="500">${esc(t)}</text>`;
+};
 
 export function renderMarquee(stack) {
   const W = 820;
@@ -806,7 +858,6 @@ export function renderTrophies(d, stars, streaks, uniqueLangCount) {
 
   let out = `<defs><linearGradient id="trsh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".14"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
 <text class="ttl" x="24" y="36">Achievements &amp; Trophies</text>
-<text class="lbl" x="${W - 24}" y="36" text-anchor="end">Earned dynamically from live GitHub telemetry</text>
 <rect x="24" y="45" width="42" height="3" rx="1.5" fill="#fbbf24"/>\n`;
 
   items.forEach((item, i) => {
@@ -919,9 +970,9 @@ export function renderActivity(calendar) {
 <filter id="acgl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
 <text class="ttl" x="24" y="36">Contribution Activity Pulse</text>
-<text class="lbl" x="24" y="54">Last 26 weeks velocity · ${num(last6Total)} contributions</text>
+<text class="lbl" x="24" y="54">Last 26 weeks · ${num(last6Total)} contributions</text>
 <text class="cap" x="${BX}" y="38" style="fill:#a78bfa">WEEKLY RHYTHM</text>
-<text class="lbl" x="${BX}" y="54">Distribution by weekday</text>
+<text class="lbl" x="${BX}" y="54">Contributions by day</text>
 <line x1="554" y1="26" x2="554" y2="${H - 24}" stroke="#ffffff" stroke-opacity=".08"/>
 ${gridLines}
 <line x1="${GX}" y1="${GY + GH}" x2="${GX + GW}" y2="${GY + GH}" stroke="#ffffff" stroke-opacity=".14"/>
@@ -1136,12 +1187,11 @@ ${snake}`;
 
 export function renderProjects(repos) {
   const W = 820;
-  const shown = repos.slice(0, 4);
+  const shown = repos.slice(0, 6);
   const rows = Math.max(1, Math.ceil(shown.length / 2));
   const H = 76 + rows * 94;
 
   let out = `<text class="ttl" x="24" y="36">Featured &amp; Recent Repositories</text>
-<text class="lbl" x="${W - 24}" y="36" text-anchor="end">Auto-synced from GitHub</text>
 <rect x="24" y="45" width="42" height="3" rx="1.5" fill="#34d399"/>\n`;
 
   if (!shown.length) {
@@ -1220,4 +1270,70 @@ ${items}
 <defs><linearGradient id="qtg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00d9ff"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#ff4d9d"/></linearGradient></defs>
 `;
   return shell(W, H, body, { id: 'qt', css });
+}
+
+
+/* ───────────────────────────── SECTION TITLE ICONS ───────────────────────────── */
+
+export const TITLE_ICONS = {
+  about: {
+    c1: '#00d9ff',
+    c2: '#a78bfa',
+    d: '<circle cx="14" cy="10.5" r="3" fill="none" stroke="#00d9ff" stroke-width="1.7"/><path d="M8.5 19.8c.8-2.8 3-4.3 5.5-4.3s4.7 1.5 5.5 4.3" fill="none" stroke="#a78bfa" stroke-width="1.7" stroke-linecap="round"/><circle cx="20.5" cy="8.5" r="1.5" fill="#34d399"/>',
+  },
+  stack: {
+    c1: '#a78bfa',
+    c2: '#00d9ff',
+    d: '<path d="M14 6.8l7.2 3.4L14 13.6 6.8 10.2z" fill="none" stroke="#00d9ff" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.8 14.2L14 17.6l7.2-3.4M6.8 18.2L14 21.6l7.2-3.4" fill="none" stroke="#a78bfa" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+  },
+  stats: {
+    c1: '#00d9ff',
+    c2: '#34d399',
+    d: '<rect x="7.5" y="14.5" width="3" height="6.2" rx="1" fill="#a78bfa"/><rect x="12.5" y="10.5" width="3" height="10.2" rx="1" fill="#00d9ff"/><rect x="17.5" y="7.5" width="3" height="13.2" rx="1" fill="#34d399"/>',
+  },
+  trophies: {
+    c1: '#fbbf24',
+    c2: '#ff4d9d',
+    d: '<path d="M10 8h8v4.5a4 4 0 0 1-8 0zM10 9.2H7.6a1 1 0 0 0-1 1v1a2.6 2.6 0 0 0 3.4 2.5M18 9.2h2.4a1 1 0 0 1 1 1v1a2.6 2.6 0 0 1-3.4 2.5M14 16.5V20M10.8 20.5h6.4" fill="none" stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+  },
+  activity: {
+    c1: '#ff4d9d',
+    c2: '#00d9ff',
+    d: '<path d="M6.2 15h3.2l2.1-5.8 3.2 9.4 2.4-6.2 1.6 2.6h3.1" fill="none" stroke="#ff4d9d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  },
+  city: {
+    c1: '#38bdf8',
+    c2: '#a78bfa',
+    d: '<rect x="7" y="13" width="4" height="8" rx=".8" fill="#00d9ff" fill-opacity=".85"/><rect x="12" y="7.5" width="4.4" height="13.5" rx=".8" fill="#a78bfa" fill-opacity=".9"/><rect x="17.4" y="10.5" width="3.8" height="10.5" rx=".8" fill="#ff4d9d" fill-opacity=".85"/>',
+  },
+  snake: {
+    c1: '#34d399',
+    c2: '#00d9ff',
+    d: '<path d="M8.5 18.5c0-3 2.5-3.2 4.8-3.2 2.4 0 3.6-1.4 3.6-3.4 0-1.9-1.3-3.2-3.2-3.2-1.8 0-2.8.9-2.8 2.1" fill="none" stroke="#34d399" stroke-width="2.4" stroke-linecap="round"/><circle cx="18.6" cy="18.4" r="2.6" fill="#00d9ff"/><circle cx="19.3" cy="17.9" r=".8" fill="#090e1d"/>',
+  },
+  projects: {
+    c1: '#34d399',
+    c2: '#00d9ff',
+    d: '<path d="M14.2 6.8c3.6 0 6 1.5 6.8 3.8-1 2.8-2.8 4.8-5.6 5.8l-2.4-2.4c1-2.8 1.2-4.6 1.2-7.2z" fill="none" stroke="#00d9ff" stroke-width="1.6" stroke-linejoin="round"/><path d="M11 11.8l-3.2.8.8 3.2M13 14l-.8 3.2 3.2-.8M7.5 19.5l2.2-2.2" fill="none" stroke="#34d399" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16.5" cy="10.8" r="1.2" fill="#ff4d9d"/>',
+  },
+  recent: {
+    c1: '#fbbf24',
+    c2: '#00d9ff',
+    d: '<path d="M15.2 6.5L9.2 15h4.4l-1 6.5 6.2-8.5h-4.4z" fill="none" stroke="#fbbf24" stroke-width="1.7" stroke-linejoin="round"/>',
+  },
+};
+
+export function renderTitleIcon(kind) {
+  const s = TITLE_ICONS[kind] || TITLE_ICONS.about;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28" role="img">
+<defs>
+<linearGradient id="tib" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${s.c1}"/><stop offset="1" stop-color="${s.c2}"/><animateTransform attributeName="gradientTransform" type="rotate" from="0 .5 .5" to="360 .5 .5" dur="7s" repeatCount="indefinite"/></linearGradient>
+<radialGradient id="tig" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="${s.c1}" stop-opacity=".28"/><stop offset="1" stop-color="#090e1d" stop-opacity="0"/></radialGradient>
+</defs>
+<rect x="1" y="1" width="26" height="26" rx="8" fill="#0b1124"/>
+<rect x="1" y="1" width="26" height="26" rx="8" fill="url(#tig)"/>
+${s.d}
+<rect x="1" y="1" width="26" height="26" rx="8" fill="none" stroke="url(#tib)" stroke-width="1.4"/>
+</svg>
+`;
 }
