@@ -78,11 +78,14 @@
 <h2><img src="assets/icon-recent.svg" width="24" height="24" align="absmiddle" alt="" />&nbsp; Recent Activity</h2>
 
 <!--RECENT_ACTIVITY:START-->
-- ⬆️ Contributed 8 commits to [group_08_road-damage-detection](https://github.com/ICT2403-Project-Group-08/group_08_road-damage-detection) <sub>· 2026-05-10</sub>
-- ⬆️ Contributed 6 commits to [fintrack](https://github.com/gmkavindu/fintrack) <sub>· 2026-03-22</sub>
-- 📦 Created repository [fintrack](https://github.com/gmkavindu/fintrack) <sub>· 2026-03-13</sub>
-- 🛠️ Updated [fintrack](https://github.com/gmkavindu/fintrack) (PHP) <sub>· 2026-03-22</sub>
-- 🛠️ Updated [PennyWise-Test](https://github.com/gmkavindu/PennyWise-Test) (JavaScript) <sub>· 2024-09-01</sub>
+- 🔀 Merged a pull request in [PennyWise](https://github.com/gmkavindu/PennyWise) <sub>· 2026-12-10</sub>
+- 🔀 Opened a pull request in [PennyWise](https://github.com/gmkavindu/PennyWise) <sub>· 2026-12-10</sub>
+- 🔀 Merged a pull request in [instagram](https://github.com/gmkavindu/instagram) <sub>· 2026-12-10</sub>
+- 🔀 Opened a pull request in [instagram](https://github.com/gmkavindu/instagram) <sub>· 2026-12-10</sub>
+- 🔀 Merged PR in [PennyWise](https://github.com/gmkavindu/PennyWise) <sub>· 2026-12-10</sub>
+- 🔀 Merged PR in [instagram](https://github.com/gmkavindu/instagram) <sub>· 2026-12-10</sub>
+- ⬆️ Contributed 4 commits to [instagram](https://github.com/gmkavindu/instagram) <sub>· 2026-12-10</sub>
+- ⬆️ Contributed 6 commits to [PennyWise](https://github.com/gmkavindu/PennyWise) <sub>· 2026-12-10</sub>
 <!--RECENT_ACTIVITY:END-->
 
 <br />

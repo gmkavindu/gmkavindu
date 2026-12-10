@@ -55,14 +55,14 @@ text{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-
 <rect x="140" y="62" width="114" height="64" rx="12" fill="#00d9ff" fill-opacity=".07" stroke="#00d9ff" stroke-opacity=".28"/>
 <g transform="translate(150 73)" fill="none" stroke="#00d9ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:#00d9ff"><circle cx="8" cy="8" r="3"/><path d="M1 8h4M11 8h4"/></g>
 <text class="lbl" x="170" y="85" style="font-size:11px">Commits</text>
-<text x="152" y="111" font-size="21" font-weight="800" filter="url(#ng)" style="fill:#00d9ff">1,112</text>
+<text x="152" y="111" font-size="21" font-weight="800" filter="url(#ng)" style="fill:#00d9ff">1,122</text>
 <rect class="gx" x="152" y="118" width="90" height="2.2" rx="1.1" fill="#00d9ff" fill-opacity=".55" style="animation-delay:0.28s"/>
 </g>
 <g class="pop" style="animation-delay:0.16s">
 <rect x="262" y="62" width="114" height="64" rx="12" fill="#a78bfa" fill-opacity=".07" stroke="#a78bfa" stroke-opacity=".28"/>
 <g transform="translate(272 73)" fill="none" stroke="#a78bfa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:#a78bfa"><circle cx="4" cy="3.5" r="1.8"/><circle cx="4" cy="12.5" r="1.8"/><circle cx="12" cy="12.5" r="1.8"/><path d="M4 5.3v5.4M12 10.7V6.5a2 2 0 0 0-2-2H8.5"/></g>
 <text class="lbl" x="292" y="85" style="font-size:11px">Pull requests</text>
-<text x="274" y="111" font-size="21" font-weight="800" filter="url(#ng)" style="fill:#a78bfa">22</text>
+<text x="274" y="111" font-size="21" font-weight="800" filter="url(#ng)" style="fill:#a78bfa">27</text>
 <rect class="gx" x="274" y="118" width="90" height="2.2" rx="1.1" fill="#a78bfa" fill-opacity=".55" style="animation-delay:0.36s"/>
 </g>
 <g class="pop" style="animation-delay:0.24s">
