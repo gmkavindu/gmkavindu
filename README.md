@@ -78,14 +78,14 @@
 <h2><img src="assets/icon-recent.svg" width="24" height="24" align="absmiddle" alt="" />&nbsp; Recent Activity</h2>
 
 <!--RECENT_ACTIVITY:START-->
+- ⬆️ Pushed changes to [PennyWise](https://github.com/gmkavindu/PennyWise) <sub>· 2026-12-10</sub>
+- ⬆️ Pushed changes to [instagram](https://github.com/gmkavindu/instagram) <sub>· 2026-12-10</sub>
 - 🔀 Merged a pull request in [PennyWise](https://github.com/gmkavindu/PennyWise) <sub>· 2026-12-10</sub>
 - 🔀 Opened a pull request in [PennyWise](https://github.com/gmkavindu/PennyWise) <sub>· 2026-12-10</sub>
 - 🔀 Merged a pull request in [instagram](https://github.com/gmkavindu/instagram) <sub>· 2026-12-10</sub>
 - 🔀 Opened a pull request in [instagram](https://github.com/gmkavindu/instagram) <sub>· 2026-12-10</sub>
 - 🔀 Merged PR in [PennyWise](https://github.com/gmkavindu/PennyWise) <sub>· 2026-12-10</sub>
 - 🔀 Merged PR in [instagram](https://github.com/gmkavindu/instagram) <sub>· 2026-12-10</sub>
-- ⬆️ Contributed 4 commits to [instagram](https://github.com/gmkavindu/instagram) <sub>· 2026-12-10</sub>
-- ⬆️ Contributed 6 commits to [PennyWise](https://github.com/gmkavindu/PennyWise) <sub>· 2026-12-10</sub>
 <!--RECENT_ACTIVITY:END-->
 
 <br />
